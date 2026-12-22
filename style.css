@@ -208,14 +208,46 @@ img{max-width:100%;height:auto;display:block}
 .daftar ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}
 .daftar b{display:block;font-family:var(--judul);font-size:21px;font-weight:700;line-height:1.25}
 .daftar li p{color:var(--redup)}
-.daftar li button,.daftar .ke-robot{min-height:44px;font-weight:650;color:var(--aksen);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center}
+.daftar li button{margin-right:20px;min-height:44px;font-weight:650;color:var(--aksen);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center}
 .daftar .puncak{background:var(--lapangan);color:#fff;border:0;border-radius:12px;padding:40px 36px;margin:0 max(-36px,calc(-1*var(--tepi)))}
 .daftar .puncak+article{border-top:0}
 .daftar .puncak h3{font-size:clamp(48px,7vw,96px);line-height:.9}
 .daftar .puncak b{font-size:clamp(24px,2.8vw,36px)}
-.daftar .puncak li p{color:#fff}
+.daftar .puncak li :is(p,button){color:#fff}
 .daftar .puncak .tombol{margin-top:4px;justify-self:start}
 .prestasi .puncak :focus-visible{outline-color:var(--pita)}
+
+/* ---------- Sertifikat ---------- */
+.sertifikat{background:var(--lembut)}
+.sertifikat .pilihan button[aria-pressed=false]{background:var(--dasar)}
+.berkas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;height:640px}
+.berkas-daftar{overflow-y:auto;overscroll-behavior:contain;background:var(--dasar);border-radius:12px;padding:8px}
+.berkas-daftar button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px;width:100%;text-align:left;padding:12px 14px;border-radius:8px;line-height:1.3}
+.berkas-daftar button+button{margin-top:2px}
+.berkas-daftar img{display:none}
+.berkas-daftar b{grid-row:1/3;font-family:var(--judul);font-weight:650;font-size:18px;color:var(--aksen);font-variant-numeric:tabular-nums}
+.berkas-daftar span{font-weight:650}
+.berkas-daftar small{font-size:15px;color:var(--redup)}
+.berkas-daftar button:hover{background:var(--lembut)}
+.berkas-daftar button[aria-pressed=true]{background:var(--lapangan);color:#fff}
+.berkas-daftar button[aria-pressed=true] :is(b,small){color:#fff}
+.sertifikat :focus-visible{outline-color:var(--aksen);outline-offset:-3px}
+.berkas-lihat{display:grid;place-items:center;align-content:center;gap:16px;height:100%;cursor:zoom-in}
+.berkas-lihat img{max-height:576px;height:auto;width:auto;max-width:100%;border-radius:6px;box-shadow:0 10px 30px rgb(15 14 26/.22)}
+.berkas-lihat span{padding:8px 16px;border-radius:8px;background:var(--pita);color:#1b1a2c;font-weight:650;font-size:15px}
+.s-semua{margin-top:16px;width:100%}
+.tombol.s-semua:hover{background:var(--lapangan);border-color:var(--lapangan);color:#fff}
+.lembar{width:min(1240px,calc(100vw - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--dasar);color:var(--tinta)}
+.lembar[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lembar::backdrop{background:rgb(15 14 26/.85)}
+.l-atas{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:16px 16px 16px 24px}
+.l-atas h2{font-size:clamp(20px,2.2vw,28px);letter-spacing:0;line-height:1.15}
+.l-atas p{color:var(--redup);margin-top:4px}
+.l-atas .ikon{flex:none}.l-atas .ikon:hover{background:var(--lembut)}
+.l-gambar{background:var(--lembut);padding:16px}
+.l-gambar img{width:100%;height:100%;object-fit:contain}
+.l-bawah{display:flex;justify-content:center;gap:8px;padding:12px}
+.l-bawah .tombol:hover{background:var(--lapangan);border-color:var(--lapangan);color:#fff}
 
 /* ---------- Kontak ---------- */
 .kontak{background:var(--lapangan);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px}
@@ -253,7 +285,7 @@ input,textarea{font:inherit;color:#1b1a2c;background:#fff;border:0;border-radius
 .d-geser .tombol:hover{background:var(--lapangan);border-color:var(--lapangan);color:#fff}
 
 /* ---------- Tablet ---------- */
-@media(max-width:1000px){
+@media(max-width:1100px){
   .atas{gap:12px}
   .atas .merek{margin-right:auto}
   .buka-menu{display:grid}
@@ -303,6 +335,17 @@ input,textarea{font:inherit;color:#1b1a2c;background:#fff;border:0;border-radius
   .mitra{grid-template-columns:repeat(2,minmax(0,1fr))}
   .daftar article{grid-template-columns:minmax(0,1fr)}
   .daftar .puncak{margin:0 calc(-1*var(--tepi));border-radius:0;padding:36px var(--tepi)}
+  .berkas{display:block;height:auto}
+  .berkas-lihat{display:none}
+  .berkas-daftar{overflow:visible;padding:0;background:none}
+  .berkas-daftar button,.berkas-daftar button[aria-pressed=true]{grid-template-columns:84px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-radius:0;background:none;color:inherit;border-top:1px solid var(--garis);margin:0}
+  .berkas-daftar button:hover{background:none}
+  .berkas-daftar img{display:block;grid-row:1/4;width:84px;height:84px;object-fit:cover;object-position:50% 20%;border-radius:6px}
+  .berkas-daftar b,.berkas-daftar button[aria-pressed=true] b{grid-row:auto;font-size:15px;color:var(--aksen)}
+  .berkas-daftar button[aria-pressed=true] small{color:var(--redup)}
+  .l-atas{padding:12px 8px 12px 16px}
+  .l-gambar{padding:8px}
+  .l-bawah .tombol{flex:1}
   .kontak{grid-template-columns:minmax(0,1fr)}
   .kontak .aksi .tombol{flex:1 1 100%}
   .detail[open]{display:block;overflow-y:auto}

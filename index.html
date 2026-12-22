@@ -25,6 +25,7 @@
       <a href="#keahlian" data-t="nav_keahlian">Keahlian</a>
       <a href="#proyek" data-t="nav_proyek">Proyek</a>
       <a href="#prestasi" data-t="nav_prestasi">Prestasi</a>
+      <a href="#sertifikat" data-t="nav_sertifikat">Sertifikat</a>
       <a href="#kontak" data-t="nav_kontak">Kontak</a>
     </nav>
     <div class="alat">
@@ -108,7 +109,7 @@
         <h2 data-t="keahlian_judul">Pinout keahlian saya</h2>
         <p data-t="keahlian_isi">Pilih kelompok atau sentuh salah satu pin.</p>
       </div>
-      <div class="pilihan" id="kelompok" role="group" aria-label="Kelompok keahlian"></div>
+      <div class="pilihan" id="kelompok" role="group" aria-label="Kelompok keahlian" data-t-label="kelompok_keahlian"></div>
       <div class="ic" id="ic">
         <div class="pin kiri" id="pin-kiri"></div>
         <div class="badan" id="badan" aria-live="polite"></div>
@@ -135,6 +136,20 @@
     <section class="bagian prestasi" id="prestasi">
       <h2 data-t="prestasi_judul">Prestasi</h2>
       <div class="daftar" id="daftar-prestasi"></div>
+    </section>
+
+    <!-- Sertifikat -->
+    <section class="bagian sertifikat" id="sertifikat">
+      <div class="kepala">
+        <h2 data-t="sertifikat_judul">Sertifikat</h2>
+        <p data-t="sertifikat_isi">Pilih salah satu untuk melihatnya. Tanda tangan, NIP, dan kode verifikasi sengaja disamarkan.</p>
+      </div>
+      <div class="pilihan" id="saring-s" role="group" aria-label="Saring sertifikat" data-t-label="saring_sertifikat"></div>
+      <div class="berkas">
+        <div class="berkas-daftar" id="s-daftar"></div>
+        <button type="button" class="berkas-lihat" id="s-lihat"><img id="s-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span data-t="perbesar">Perbesar</span></button>
+      </div>
+      <button type="button" class="tombol s-semua" id="s-semua" hidden></button>
     </section>
 
     <!-- Kontak -->
@@ -179,6 +194,21 @@
         <button type="button" class="tombol kecil" id="d-sebelum" data-t="sebelum">Proyek sebelumnya</button>
         <button type="button" class="tombol kecil" id="d-sesudah" data-t="sesudah">Proyek berikutnya</button>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Sertifikat ukuran penuh -->
+  <dialog class="lembar" id="lembar" aria-labelledby="l-judul">
+    <div class="l-atas">
+      <div><h2 id="l-judul"></h2><p id="l-oleh"></p></div>
+      <button type="button" class="ikon" id="l-tutup" aria-label="Tutup" data-t-label="tutup" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="l-gambar"><img id="l-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
+    <div class="l-bawah">
+      <button type="button" class="tombol kecil" id="l-sebelum" data-t="s_sebelum">Sebelumnya</button>
+      <button type="button" class="tombol kecil" id="l-sesudah" data-t="s_sesudah">Berikutnya</button>
     </div>
   </dialog>
 

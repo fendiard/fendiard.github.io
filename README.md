@@ -16,12 +16,19 @@ Semua teks, proyek, keahlian, dan tautan ada di `assets/content.js`. Setiap teks
 | Keahlian | `keahlian` |
 | Proyek | `proyek` |
 | Prestasi | `prestasi` |
+| Sertifikat | `sertifikat` |
 | Teks tombol dan judul | `teks` |
 
 ### Menambah proyek
 
 1. Simpan gambar 686 x 1423 piksel sebagai `images/proyek/nama-proyek.webp`.
 2. Salin satu entri di `proyek`, lalu isi `id` dengan `nama-proyek`.
+
+### Menambah sertifikat
+
+1. Tutup tanda tangan, NIP, dan kode QR pada gambarnya.
+2. Simpan sebagai `images/sertifikat/nama-sertifikat.webp`, sisi terpanjang 1200 piksel.
+3. Salin satu entri di `sertifikat`, lalu isi `id` dengan `nama-sertifikat`.
 
 ## File lain
 
