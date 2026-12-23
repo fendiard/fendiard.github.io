@@ -218,7 +218,27 @@ img{max-width:100%;height:auto;display:block}
 .prestasi .puncak :focus-visible{outline-color:var(--pita)}
 
 /* ---------- Sertifikat ---------- */
-.sertifikat{background:var(--lembut)}
+.sertifikat{background:var(--lembut);overflow:clip}
+.jalur{--tinggi:400px;position:relative;height:calc(var(--tinggi) + 112px);margin:0 calc(-1*var(--tepi));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.jalur.seret{cursor:grabbing}
+.jalur>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.jalur-teks{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.s-kartu,.s-teks{position:absolute;left:0;top:56px;height:var(--tinggi);visibility:hidden;will-change:transform}
+.s-kartu{border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(15 14 26/.08)}
+.s-kartu img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.s-teks{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:0 20px 0 4px;line-height:1.3}
+.s-teks b{font-family:var(--judul);font-size:clamp(44px,5vw,72px);font-weight:800;font-stretch:115%;line-height:.95;color:var(--aksen)}
+.s-teks strong{font-family:var(--judul);font-size:clamp(17px,1.7vw,23px);font-weight:650;line-height:1.2;max-width:22em}
+.s-teks span{color:var(--redup)}
+.s-teks small{font-size:15px;font-weight:650;padding:4px 10px;border-radius:6px;background:var(--dasar)}
+.garis{position:absolute;left:50%;top:40px;bottom:40px;width:4px;margin-left:-2px;border-radius:4px;color:var(--aksen);background:currentColor;pointer-events:none;box-shadow:0 0 8px 1px color-mix(in srgb,currentColor 50%,transparent);transition:box-shadow .3s}
+.garis.nyala{box-shadow:0 0 12px 3px color-mix(in srgb,currentColor 75%,transparent),0 0 38px 12px color-mix(in srgb,currentColor 35%,transparent)}
+.lencana{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;border-radius:8px;overflow:hidden;font-family:var(--judul);font-weight:700;font-size:16px;line-height:34px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.lencana b{background:var(--lapangan);color:#fff;padding:0 12px;min-width:46px;text-align:center}
+.lencana span{background:var(--pita);color:#1b1a2c;padding:0 12px}
+.jalur-tombol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.jalur-tombol .tombol:hover,.jalur-tombol .tombol[aria-expanded=true]{background:var(--lapangan);border-color:var(--lapangan);color:#fff}
+.berkas:not([hidden]){margin-top:40px}
 .sertifikat .pilihan button[aria-pressed=false]{background:var(--dasar)}
 .berkas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;height:640px}
 .berkas-daftar{overflow-y:auto;overscroll-behavior:contain;background:var(--dasar);border-radius:12px;padding:8px}
@@ -235,8 +255,6 @@ img{max-width:100%;height:auto;display:block}
 .berkas-lihat{display:grid;place-items:center;align-content:center;gap:16px;height:100%;cursor:zoom-in}
 .berkas-lihat img{max-height:576px;height:auto;width:auto;max-width:100%;border-radius:6px;box-shadow:0 10px 30px rgb(15 14 26/.22)}
 .berkas-lihat span{padding:8px 16px;border-radius:8px;background:var(--pita);color:#1b1a2c;font-weight:650;font-size:15px}
-.s-semua{margin-top:16px;width:100%}
-.tombol.s-semua:hover{background:var(--lapangan);border-color:var(--lapangan);color:#fff}
 .lembar{width:min(1240px,calc(100vw - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--dasar);color:var(--tinta)}
 .lembar[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .lembar::backdrop{background:rgb(15 14 26/.85)}
@@ -335,6 +353,14 @@ input,textarea{font:inherit;color:#1b1a2c;background:#fff;border:0;border-radius
   .mitra{grid-template-columns:repeat(2,minmax(0,1fr))}
   .daftar article{grid-template-columns:minmax(0,1fr)}
   .daftar .puncak{margin:0 calc(-1*var(--tepi));border-radius:0;padding:36px var(--tepi)}
+  .jalur{--tinggi:260px}
+  .s-teks{gap:7px;padding-right:12px;font-size:15px}
+  .s-teks b{font-size:38px}
+  .s-teks strong{font-size:16px;max-width:42vw}
+  .s-teks span{max-width:42vw}
+  .s-teks small{font-size:13px;padding:3px 8px}
+  .jalur-tombol .tombol{flex:1 1 28%;padding:6px 8px}
+  .jalur-tombol #s-buka{flex-basis:100%}
   .berkas{display:block;height:auto}
   .berkas-lihat{display:none}
   .berkas-daftar{overflow:visible;padding:0;background:none}
@@ -353,6 +379,8 @@ input,textarea{font:inherit;color:#1b1a2c;background:#fff;border:0;border-radius
   .d-isi{overflow:visible;padding:20px 22px 28px}
   .d-tutup{position:absolute;right:12px;top:12px;margin:0;background:var(--dasar)}
 }
+
+@media(max-width:360px){.s-teks{gap:4px}.s-teks b{font-size:30px}.s-teks strong{font-size:15px}.s-teks span{font-size:14px}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -22,7 +22,7 @@
   let b = bahasaAwal();
   let ruteKe = D.perjalanan.length - 1, kelompok = "semua", pin = null;
   let bidang = "semua", mitra = null, aktif = D.proyek[0].id, terbuka = null;
-  let bidangS = "semua", aktifS = D.sertifikat[0].id, semuaS = false, terbukaS = null;
+  let bidangS = "semua", aktifS = D.sertifikat[0].id, terbukaS = null, mulai = false;
 
   const T = (k) => D.teks[b][k] || k;
   const L = (o) => (typeof o === "string" ? o : (o && o[b]) || "");
@@ -50,7 +50,7 @@
     $$("[data-t-alt]").forEach((e) => { e.alt = T(e.dataset.tAlt); });
     $$("[data-bahasa]").forEach((e) => e.setAttribute("aria-pressed", e.dataset.bahasa === b));
     window.LAPANGAN.teksGol = T("gol_seru");
-    gambarRute(); gambarKelompok(); gambarPin(); gambarSaring(); gambarGaleri(); gambarMitra(); gambarPrestasi(); gambarSaringS(); gambarSertifikat(); gambarKontak(); gambarUmur();
+    gambarRute(); gambarKelompok(); gambarPin(); gambarSaring(); gambarGaleri(); gambarMitra(); gambarPrestasi(); gambarSaringS(); gambarPemindai(!mulai); mulai = true; gambarSertifikat(); gambarKontak(); gambarUmur();
     if (terbuka) isiDetail();
     if (terbukaS) isiLembar();
   }
@@ -61,7 +61,7 @@
   function terapkanWarna(w) {
     akar.dataset.warna = w;
     $$(".warna button").forEach((e) => e.setAttribute("aria-pressed", e.dataset.warna === w));
-    window.LAPANGAN.perbaruiWarna();
+    window.LAPANGAN.perbaruiWarna(); window.PEMINDAI.aturWarna();
     $("meta[name=theme-color]").content = getComputedStyle(akar).getPropertyValue("--lapangan").trim();
   }
   $$(".warna button").forEach((e) => e.addEventListener("click", () => { terapkanWarna(e.dataset.warna); simpan("warna", e.dataset.warna); }));
@@ -69,7 +69,7 @@
 
   const sistemGelap = matchMedia("(prefers-color-scheme: dark)");
   const gelap = () => (akar.dataset.theme ? akar.dataset.theme === "dark" : sistemGelap.matches);
-  const tandaiGelap = () => akar.toggleAttribute("data-gelap", gelap());
+  const tandaiGelap = () => { akar.toggleAttribute("data-gelap", gelap()); window.PEMINDAI.aturWarna(); };
   if (/^(dark|light)$/.test(baca("tema") || "")) akar.dataset.theme = baca("tema");
   tandaiGelap();
   sistemGelap.addEventListener("change", tandaiGelap);
@@ -243,22 +243,37 @@
   function gambarSaringS() {
     $("#saring-s").replaceChildren(...[{ id: "semua", nama: T("semua") }, ...D.bidang_sertifikat].map((k) =>
       el("button", { type: "button", "data-id": k.id, "aria-pressed": bidangS === k.id ? "true" : "false", onclick: () => {
-        bidangS = k.id; semuaS = false; aktifS = tersaringS()[0].id; gambarSaringS(); gambarSertifikat(); $("#s-daftar").scrollTop = 0;
+        bidangS = k.id; aktifS = tersaringS()[0].id; gambarSaringS(); gambarPemindai(true); gambarSertifikat(); $("#s-daftar").scrollTop = 0;
         $('#saring-s [data-id="' + k.id + '"]').focus({ preventScroll: true });
       } }, L(k.nama))));
   }
+  /* Isi pemindai. dariAwal = kembali ke sertifikat pertama */
+  function gambarPemindai(dariAwal) {
+    const d = tersaringS();
+    window.PEMINDAI.isi(d.map((s) => ({ id: s.id, gambar: gambarS(s.id), rasio: s.rasio, tahun: s.tahun, judul: L(s.judul), oleh: L(s.oleh), bidang: L(D.bidang_sertifikat.find((k) => k.id === s.bidang).nama) })), dariAwal);
+    $("#s-dari").textContent = T("dari_n").replace("{n}", d.length); tandaiJeda();
+    $("#s-buka").textContent = T($("#berkas").hidden ? "buka_daftar" : "tutup_daftar");
+  }
+  function tandaiJeda() { $("#s-jeda").textContent = T(window.PEMINDAI.dijeda ? "putar" : "jeda"); }
+  window.PEMINDAI.pasang((id) => bukaLembar(id), (i) => { $("#s-ke").textContent = i + 1; });
+  $("#s-jeda").addEventListener("click", () => { window.PEMINDAI.jeda(!window.PEMINDAI.dijeda); tandaiJeda(); });
+  $("#s-mundur").addEventListener("click", () => window.PEMINDAI.lompat(-1));
+  $("#s-maju").addEventListener("click", () => window.PEMINDAI.lompat(1));
+  $("#s-buka").addEventListener("click", (e) => {
+    const b = $("#berkas"); b.hidden = !b.hidden; e.currentTarget.setAttribute("aria-expanded", !b.hidden);
+    e.currentTarget.textContent = T(b.hidden ? "buka_daftar" : "tutup_daftar"); if (!b.hidden) gambarSertifikat();
+  });
   function gambarSertifikat() {
-    const d = tersaringS(), ringkas = lebarPonsel.matches && !semuaS && d.length > 6, posisi = $("#s-daftar").scrollTop;
-    $("#s-daftar").replaceChildren(...(ringkas ? d.slice(0, 5) : d).map((s) => el("button", {
+    if ($("#berkas").hidden) return;
+    const posisi = $("#s-daftar").scrollTop;
+    $("#s-daftar").replaceChildren(...tersaringS().map((s) => el("button", {
       type: "button", "data-id": s.id, "aria-pressed": s.id === aktifS ? "true" : "false", onclick: () => { sorotS(s.id); if (lebarPonsel.matches) bukaLembar(s.id); }
     }, el("img", { src: gambarS(s.id), alt: "", loading: "lazy", width: 84, height: 84 }), el("b", null, s.tahun), el("span", null, L(s.judul)), el("small", null, L(s.oleh)))));
     $("#s-daftar").scrollTop = posisi;
-    $("#s-semua").hidden = !ringkas; $("#s-semua").textContent = T("semua_sertifikat").replace("{n}", d.length);
     isiLihat();
   }
   function isiLihat() { if (lebarPonsel.matches) return; const s = cariS(aktifS); $("#s-img").src = gambarS(s.id); $("#s-img").alt = L(s.judul); }
   function sorotS(id) { aktifS = id; $$("#s-daftar button").forEach((e) => e.setAttribute("aria-pressed", e.dataset.id === id)); isiLihat(); }
-  $("#s-semua").addEventListener("click", () => { semuaS = true; gambarSertifikat(); $$("#s-daftar button")[5].focus({ preventScroll: true }); });
   $("#s-daftar").addEventListener("keydown", (e) => {
     const n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!n) return;
     const t = $$("#s-daftar button"), i = t.indexOf(document.activeElement) + n; if (!t[i]) return;

@@ -28,7 +28,7 @@ Semua teks, proyek, keahlian, dan tautan ada di `assets/content.js`. Setiap teks
 
 1. Tutup tanda tangan, NIP, dan kode QR pada gambarnya.
 2. Simpan sebagai `images/sertifikat/nama-sertifikat.webp`, sisi terpanjang 1200 piksel.
-3. Salin satu entri di `sertifikat`, lalu isi `id` dengan `nama-sertifikat`.
+3. Salin satu entri di `sertifikat`, lalu isi `id` dengan `nama-sertifikat` dan `rasio` dengan lebar dibagi tinggi gambar.
 
 ## File lain
 
@@ -37,6 +37,7 @@ Semua teks, proyek, keahlian, dan tautan ada di `assets/content.js`. Setiap teks
 | `index.html` | Kerangka halaman |
 | `style.css` | Tampilan. Warna ada di bagian paling atas |
 | `assets/app.js` | Bahasa, warna, filter, dan jendela detail |
+| `assets/pemindai.js` | Animasi pemindai sertifikat |
 | `assets/robot.js` | Lapangan robot dan kinematika tiga roda omni |
 
 ## Melihat di komputer sendiri

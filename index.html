@@ -145,11 +145,23 @@
         <p data-t="sertifikat_isi">Pilih salah satu untuk melihatnya. Tanda tangan, NIP, dan kode verifikasi sengaja disamarkan.</p>
       </div>
       <div class="pilihan" id="saring-s" role="group" aria-label="Saring sertifikat" data-t-label="saring_sertifikat"></div>
-      <div class="berkas">
+      <div class="jalur" id="jalur" tabindex="0" role="group" aria-label="Pemindai sertifikat" data-t-label="jalur">
+        <div class="jalur-teks" id="jalur-teks" aria-hidden="true"></div>
+        <div id="jalur-kartu" aria-hidden="true"></div>
+        <canvas id="jalur-fx" aria-hidden="true"></canvas>
+        <div class="garis" id="garis" aria-hidden="true"></div>
+        <p class="lencana" aria-hidden="true"><b id="s-ke">1</b><span id="s-dari">dari 32</span></p>
+      </div>
+      <div class="jalur-tombol">
+        <button type="button" class="tombol kecil" id="s-mundur" data-t="s_sebelum">Sebelumnya</button>
+        <button type="button" class="tombol kecil" id="s-jeda">Jeda</button>
+        <button type="button" class="tombol kecil" id="s-maju" data-t="s_sesudah">Berikutnya</button>
+        <button type="button" class="tombol kecil" id="s-buka" aria-expanded="false" aria-controls="berkas">Lihat dalam daftar</button>
+      </div>
+      <div class="berkas" id="berkas" hidden>
         <div class="berkas-daftar" id="s-daftar"></div>
         <button type="button" class="berkas-lihat" id="s-lihat"><img id="s-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span data-t="perbesar">Perbesar</span></button>
       </div>
-      <button type="button" class="tombol s-semua" id="s-semua" hidden></button>
     </section>
 
     <!-- Kontak -->
@@ -214,6 +226,7 @@
 
   <script src="assets/content.js"></script>
   <script src="assets/robot.js"></script>
+  <script src="assets/pemindai.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
