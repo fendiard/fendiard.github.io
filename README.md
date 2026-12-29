@@ -39,6 +39,7 @@ Semua teks, proyek, keahlian, dan tautan ada di `assets/content.js`. Setiap teks
 | `assets/app.js` | Bahasa, warna, filter, dan jendela detail |
 | `assets/pemindai.js` | Animasi pemindai sertifikat |
 | `assets/robot.js` | Lapangan robot dan kinematika tiga roda omni |
+| `head-pompa/` | Kalkulator head pompa, berdiri sendiri: https://fendiard.github.io/head-pompa/ |
 
 ## Melihat di komputer sendiri
 

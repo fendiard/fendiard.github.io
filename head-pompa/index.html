@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Head Pompa</title>
+<meta name="description" content="Hitung head pompa submersible dari manometer, muka air, frekuensi, dan debit. Bisa dipakai tanpa sinyal.">
+<meta property="og:title" content="Kalkulator Head Pompa">
+<meta property="og:description" content="Hitung head pompa submersible dari manometer, muka air, frekuensi, dan debit.">
+<meta name="theme-color" content="#1b1a2c">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Saira;src:url(../assets/fonts/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--tinta:#1b1a2c;--redup:#55536b;--dasar:#fff;--lembut:#edf2fc;--garis:#8c8aa3;--malam:#1b1a2c;--pita:#ffd21f;--biru:#0b50cf;--hijau:#0b7340;--merah:#b3261e;--judul:Saira,"Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--dasar);color:var(--tinta);font:17px/1.45 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{font-family:var(--judul);margin:0;line-height:1.1}
+h1{font-size:26px;font-weight:700}
+h2{font-size:20px;font-weight:650}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--malam);color:#fff;padding:14px max(16px,calc((100vw - 1240px)/2));display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header :focus-visible{outline-color:var(--pita)}
+.tab{display:flex;gap:8px}
+.tab button{min-height:44px;padding:6px 18px;border-radius:8px;border:2px solid #fff;background:none;color:#fff;font-weight:650}
+.tab button[aria-pressed=true]{background:var(--pita);border-color:var(--pita);color:var(--tinta)}
+main{padding:20px max(16px,calc((100vw - 1240px)/2)) 40px;display:grid;gap:24px}
+.ukur{display:grid;gap:20px}
+.mano svg{display:block;width:min(100%,330px);margin:auto}
+.pegang{cursor:grab;touch-action:none}
+.pegang:active{cursor:grabbing}
+.kolom{display:grid;gap:16px;align-content:start}
+label,.label{display:block;font-weight:650}
+.ket{font-size:15px;color:var(--redup);font-weight:400}
+.isi{display:flex;gap:8px;margin-top:6px}
+.isi input,.isi select{height:56px;border:2px solid var(--garis);border-radius:8px;background:#fff;padding:0 12px}
+.isi input{flex:1;width:100%;font-size:26px;font-weight:650}
+.isi input[aria-invalid=true]{border-color:var(--merah)}
+.isi select{font-size:18px;font-weight:600}
+.isi .satuan{align-self:center;min-width:52px;font-size:18px;font-weight:600}
+.isi button{width:56px;height:56px;flex:none;border:2px solid var(--garis);border-radius:8px;background:#fff;font-size:28px;font-weight:600;line-height:1}
+.salah{color:var(--merah);font-size:15px;font-weight:600;margin-top:4px}
+.pilih{display:flex;gap:8px;margin-top:6px}
+.pilih button{flex:1;min-height:44px;border:2px solid var(--garis);border-radius:8px;background:#fff;font-weight:600;font-size:16px;padding:4px 8px;line-height:1.2}
+.pilih button[aria-pressed=true]{background:var(--biru);border-color:var(--biru);color:#fff}
+.tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tiga label{font-size:15px}
+.tiga input,.set input{width:100%;height:48px;border:2px solid var(--garis);border-radius:8px;padding:0 10px;font-size:19px;font-weight:600;margin-top:4px;background:#fff}
+.hasil{background:var(--lembut);border-radius:14px;padding:20px;display:grid;gap:16px;align-content:start}
+.putusan{border-radius:10px;padding:14px 16px;background:var(--pita)}
+.putusan b{display:block;font-family:var(--judul);font-size:26px;line-height:1.15;font-weight:700}
+.putusan.ya{background:var(--hijau);color:#fff}
+.putusan.tidak{background:var(--merah);color:#fff}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.angka{font-family:var(--judul);font-size:clamp(34px,9vw,46px);font-weight:700;line-height:1.1;white-space:nowrap}
+.angka small{font-size:.5em;font-weight:600}
+.langkah{list-style:none;margin:0;padding:0}
+.langkah li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:9px 0;border-top:1px solid #c3cbe0}
+.langkah span:last-child{font-weight:650;margin-left:auto;text-align:right}
+.pesan{display:grid;gap:8px;margin:0;padding-left:20px}
+.aksi{display:flex;flex-wrap:wrap;gap:10px}
+.aksi button{min-height:48px;padding:6px 18px;border-radius:8px;border:2px solid var(--tinta);background:#fff;font-weight:650}
+.aksi .utama{background:var(--tinta);color:#fff}
+details{border-top:1px solid var(--garis);padding-top:4px}
+summary{font-weight:650;padding:10px 0;cursor:pointer;min-height:44px}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;align-items:end;padding:4px 0 12px}
+.set label{font-size:15px}
+.rumus{display:grid;gap:8px;padding-bottom:12px;max-width:70ch}
+@media(min-width:640px){.ukur{grid-template-columns:minmax(260px,330px) 1fr;align-items:start;gap:24px}.mano{display:grid;gap:14px}}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1.45fr) minmax(380px,1fr);gap:20px 32px}.hasil{grid-column:2;grid-row:1/span 2}.bawah{grid-column:1}}
+@media(prefers-reduced-motion:no-preference){#jarum{transition:transform .25s}.geser #jarum{transition:none}}
+#info button{min-height:44px;padding:4px 14px;margin-left:6px;border:2px solid var(--tinta);border-radius:8px;background:#fff;font-weight:650;color:var(--tinta)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kalkulator Head Pompa</h1>
+  <div class="tab" role="group" aria-label="Pilih pompa"><button type="button" data-pompa="0">Pompa 1</button><button type="button" data-pompa="1">Pompa 2</button></div>
+</header>
+<main>
+  <section class="ukur" aria-label="Data ukur">
+    <div class="mano">
+      <svg id="dial" viewBox="0 0 400 400" aria-hidden="false">
+        <circle cx="200" cy="200" r="196" fill="#33424d"/><circle cx="200" cy="200" r="182" fill="#fff"/>
+        <g id="skala" aria-hidden="true"></g>
+        <text id="dialsat" x="200" y="290" text-anchor="middle" font-size="22" font-weight="700" fill="#1b1a2c"></text>
+        <g id="jarum" style="transform-origin:200px 200px">
+          <path d="M200 58 207 238H193Z" fill="#1b1a2c"/>
+          <g class="pegang" id="pegang" role="slider" tabindex="0" aria-label="Jarum manometer"><circle cx="200" cy="92" r="34" fill="transparent"/><circle cx="200" cy="92" r="13" fill="#ffd21f" stroke="#1b1a2c" stroke-width="3"/></g>
+        </g>
+        <circle cx="200" cy="200" r="13" fill="#33424d"/>
+      </svg>
+      <div>
+        <label for="P">Tekanan manometer (P)</label>
+        <div class="isi"><button type="button" data-geser="-1" aria-label="Kurangi tekanan">−</button><input id="P" inputmode="decimal" autocomplete="off"><button type="button" data-geser="1" aria-label="Tambah tekanan">+</button></div>
+        <div class="isi"><select id="satP" aria-label="Satuan manometer" style="flex:1"><option value="kg">kg/cm²</option><option value="bar">bar</option><option value="psi">psi</option><option value="mpa">MPa</option></select></div>
+        <p class="ket" style="margin-top:6px">Geser titik kuning di jarum, atau ketik angkanya.</p>
+        <p class="salah" id="eP" hidden></p>
+      </div>
+    </div>
+    <div class="kolom">
+      <div><label for="z">Tinggi manometer dari muka air (z)</label><p class="ket">Diukur ke tengah manometer saat pompa jalan.</p><div class="isi"><input id="z" inputmode="decimal" autocomplete="off"><span class="satuan">m</span></div><p class="salah" id="ez" hidden></p></div>
+      <div><label for="f">Frekuensi di layar VSD</label><div class="isi"><input id="f" inputmode="decimal" autocomplete="off"><span class="satuan">Hz</span></div><p class="salah" id="ef" hidden></p></div>
+      <div>
+        <span class="label" id="lq">Debit</span>
+        <div class="pilih" role="group" aria-labelledby="lq"><button type="button" data-cara="meter">Flow meter</button><button type="button" data-cara="tangki">Naiknya air reservoir</button></div>
+        <div id="cMeter" class="isi"><input id="Q" inputmode="decimal" autocomplete="off" aria-labelledby="lq"><select id="satQ" aria-label="Satuan debit"><option value="ls">L/dtk</option><option value="m3h">m³/jam</option></select></div>
+        <div id="cTangki" hidden><div class="tiga"><label>Diameter (m)<input id="D" inputmode="decimal" autocomplete="off"></label><label>Air naik (cm)<input id="dh" inputmode="decimal" autocomplete="off"></label><label>Lama (menit)<input id="t" inputmode="decimal" autocomplete="off"></label></div><p class="ket" style="margin-top:6px">Tutup dulu pipa keluar reservoir selama diukur.</p></div>
+        <p class="salah" id="eQ" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hasil" aria-label="Hasil hitungan">
+    <div class="putusan" id="putusan" role="status"><b id="pj"></b><span id="pk"></span></div>
+    <div class="dua"><div><h2>Head</h2><p class="angka" id="hH"></p><p class="ket" id="hHk"></p></div><div><h2>Debit</h2><p class="angka" id="hQ"></p><p class="ket" id="hQk"></p></div></div>
+    <ol class="langkah" id="langkah"></ol>
+    <ul class="pesan" id="pesan"></ul>
+    <div class="aksi"><button type="button" class="utama" id="kirim">Kirim hasil</button><button type="button" id="contoh">Isi contoh</button><button type="button" id="kosong">Kosongkan</button></div>
+    <p class="ket" id="info" role="status"></p>
+  </section>
+
+  <section class="bawah">
+    <details><summary>Syarat dan ketelitian alat</summary>
+      <div class="set">
+        <label>Head minimal (m)<input id="Hs" inputmode="decimal"></label><label>Debit (L/dtk)<input id="Qs" inputmode="decimal"></label><label>Frekuensi acuan (Hz)<input id="fs" inputmode="decimal"></label>
+        <label>Skala penuh manometer<input id="maks" inputmode="decimal"></label><label>Kelas manometer (%)<input id="kelas" inputmode="decimal"></label>
+        <label>Rugi gesek ke manometer (m)<input id="hf" inputmode="decimal"></label><label>Diameter dalam pipa (mm)<input id="dp" inputmode="decimal"></label>
+      </div>
+      <p class="ket" style="padding-bottom:12px">Rugi gesek dan diameter pipa boleh dikosongkan. Keduanya hanya menambah head, jadi hasil tanpa keduanya sedikit lebih rendah daripada head sebenarnya.</p>
+    </details>
+    <details><summary>Rumus yang dipakai</summary>
+      <div class="rumus">
+        <p>Head terukur = P dalam meter + z + rugi gesek + v²/2g</p>
+        <p>1 kg/cm² = 10 m, 1 bar = 10,2 m, 1 psi = 0,703 m, 1 MPa = 102 m</p>
+        <p>Head setara = head terukur × (Hz acuan ÷ Hz)²</p>
+        <p>Debit setara = debit × (Hz acuan ÷ Hz)</p>
+        <p>Debit reservoir = luas tangki × kenaikan air ÷ waktu</p>
+        <p class="ket">Hasil dibulatkan ke bawah. Alat bantu ini tidak menggantikan uji resmi dan berita acara.</p>
+      </div>
+    </details>
+  </section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var M={kg:10,bar:10.2,psi:0.703,mpa:102}, NAMA={kg:'kg/cm²',bar:'bar',psi:'psi',mpa:'MPa'}, MAKS={kg:'25',bar:'25',psi:'350',mpa:'2,5'}, LANG={kg:.1,bar:.1,psi:1,mpa:.01};
+var DATA=['P','z','f','Q','D','dh','t','maks'], SET=['Hs','Qs','fs','kelas','hf','dp'];
+var baru=function(){return {P:'',z:'',f:'',Q:'',D:'',dh:'',t:'',cara:'meter',satQ:'ls',jam:'',satP:'kg',maks:'25',contoh:[]}};
+var S={i:0,pompa:[baru(),baru()],set:{Hs:'174',Qs:'40',fs:'50',kelas:'1,5',hf:'',dp:''}};
+var KUNCI='kalkulator-head-pompa';
+try{var l=JSON.parse(localStorage.getItem(KUNCI));if(l&&l.pompa&&l.pompa.length===2){S.i=l.i?1:0;S.pompa=l.pompa.map(function(p){p=Object.assign(baru(),p);if(!M[p.satP])p.satP='kg';return p});Object.assign(S.set,l.set)}}catch(e){}
+var simpan=function(){try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch(e){}};
+// '' -> null, teks salah -> NaN
+var n=function(s){s=String(s==null?'':s).trim().replace(',','.');if(s==='')return null;return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
+var ok=function(v){return v!==null&&!isNaN(v)};
+var fm=function(v,d){d=d==null?1:d;return v.toFixed(d).replace('.',',')};
+var turun=function(v){return Math.floor(v*10+1e-6)/10}, naik=function(v,l){return Math.ceil(v/l-1e-6)*l};
+var sp=function(){return S.pompa[S.i].satP};
+var ds=function(){return sp()==='mpa'?2:sp()==='psi'?0:1};
+var bebas=function(v){return String(+v.toFixed(3)).replace('.',',')};
+
+function hitung(p){
+  var r={salah:{}},s={};
+  SET.forEach(function(k){s[k]=n(S.set[k])});
+  var P=n(p.P),z=n(p.z),f=n(p.f),Q=null,mk=n(p.maks),sat=p.satP;
+  var Hs=s.Hs>0?s.Hs:174,Qs=s.Qs>0?s.Qs:40,fs=s.fs>0?s.fs:50,maks=mk>0?mk:n(MAKS[sat]);
+  if(P!==null&&(isNaN(P)||P<0)){r.salah.P='Tulis angka saja, misalnya 16,5.';P=null}else if(P!==null&&P>maks){r.salah.P='Melebihi skala manometer ('+bebas(maks)+'). Cek satuannya.';P=null}
+  if(z!==null&&(isNaN(z)||Math.abs(z)>100)){r.salah.z='Tulis dalam meter, misalnya 3,2.';z=null}
+  if(f!==null&&(isNaN(f)||f<20||f>70)){r.salah.f='Isi antara 20 dan 70 Hz.';f=null}
+  if(p.cara==='meter'){Q=n(p.Q);if(Q!==null&&(isNaN(Q)||Q<0)){r.salah.Q='Tulis angka saja, misalnya 38,5.';Q=null}if(Q!==null&&p.satQ==='m3h')Q=Q/3.6}
+  else{var D=n(p.D),h=n(p.dh),t=n(p.t);if([D,h,t].some(function(v){return v!==null&&(isNaN(v)||v<=0)}))r.salah.Q='Ketiga angka harus lebih dari 0.';else if(ok(D)&&ok(h)&&ok(t))Q=Math.PI/4*D*D*(h/100)*1000/(t*60)}
+  r.P=P;r.z=z;r.f=f;r.Q=Q;r.Hs=Hs;r.Qs=Qs;r.fs=fs;r.maks=maks;
+  r.hf=ok(s.hf)&&s.hf>0?s.hf:0;r.hv=0;
+  if(Q!==null&&ok(s.dp)&&s.dp>0){var v=Q/1000/(Math.PI/4*Math.pow(s.dp/1000,2));r.hv=v*v/19.62}
+  r.Pm=P===null?null:P*M[sat];
+  r.H=P===null||z===null?null:r.Pm+z+r.hf+r.hv;
+  var k=f?fs/f:null;
+  r.He=r.H===null||!k?null:turun(r.H*k*k);
+  r.Qe=Q===null||!k?null:turun(Q*k);
+  r.Pmin=k&&z!==null?naik((Hs/(k*k)-z-r.hf-r.hv)/M[sat],LANG[sat]):null;
+  r.teliti=ok(s.kelas)&&k?s.kelas/100*maks*M[sat]*k*k:0;
+  var kurang=[];if(P===null)kurang.push('tekanan');if(z===null)kurang.push('z');if(f===null)kurang.push('frekuensi');if(Q===null)kurang.push('debit');
+  var a=r.He,b=r.Qe;
+  if(a===null){r.st='';r.j=P===null&&z===null&&f===null&&Q===null?'Isi hasil ukur':'Data belum lengkap';r.k='Yang belum: '+kurang.join(', ')+'.'}
+  else if(b===null){r.st='';r.j='Belum bisa disimpulkan';r.k=(a>=Hs?'Head sudah cukup':'Head masih di bawah syarat')+', tetapi debit belum diukur.'}
+  else if(a>=Hs&&b>=Qs){r.st='ya';r.j='Memenuhi syarat';r.k='Head dan debit sama-sama mencapai syarat.'}
+  else if(a>=Hs){r.st='';r.j='Belum terbukti';r.k='Head cukup, tetapi debit kurang. Saat debit dinaikkan, head akan turun. Buka valve, lalu ukur lagi.'}
+  else if(b>Qs*1.05){r.st='';r.j='Belum terbukti';r.k='Head kurang, tetapi debit melebihi syarat. Kecilkan valve setelah manometer sampai debit '+bebas(Qs)+' L/dtk, lalu ukur lagi.'}
+  else{r.st='tidak';r.j='Belum memenuhi syarat';r.k=b>=Qs?'Head kurang '+fm(Hs-a)+' m.':'Head dan debit sama-sama kurang.'}
+  return r;
+}
+
+var A=function(v,mx){return -135+270*Math.max(0,Math.min(1,v/mx))};
+function skala(mx){
+  var l=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].find(function(x){return mx/x<=9})||mx/5,h='',i,N=Math.round(mx/l*10);
+  if(N>120)N=0;
+  for(i=0;i<=N;i++){var g=A(i*l/10,mx),b=i%10===0,t=i%2===0;h+='<line x1="200" x2="200" y1="50" y2="'+(b?74:t?64:59)+'" stroke="#1b1a2c" stroke-width="'+(b?4:t?2:1.3)+'" transform="rotate('+g+' 200 200)"/>';
+    if(b){var q=g*Math.PI/180;h+='<text x="'+(200+126*Math.sin(q)*.86).toFixed(1)+'" y="'+(207-126*Math.cos(q)*.86).toFixed(1)+'" text-anchor="middle" font-size="21" font-weight="700" fill="#1b1a2c">'+bebas(i*l/10)+'</text>'}}
+  $('skala').innerHTML=h;$('dialsat').textContent=NAMA[sp()];
+}
+var skalaKini='';
+function contoh(p){return p.contoh.length?'Masih angka contoh: '+p.contoh.map(function(k){return {P:'tekanan',z:'z',f:'frekuensi',Q:'debit'}[k]}).join(', ')+'.':''}
+function tampil(){
+  var p=S.pompa[S.i],r=hitung(p),sP=NAMA[sp()];
+  if(skalaKini!==sp()+r.maks){skala(r.maks);skalaKini=sp()+r.maks}
+  $('jarum').style.transform='rotate('+A(r.P||0,r.maks)+'deg)';
+  var g=$('pegang');g.setAttribute('aria-valuemin',0);g.setAttribute('aria-valuemax',r.maks);g.setAttribute('aria-valuenow',r.P||0);g.setAttribute('aria-valuetext',bebas(r.P||0)+' '+sP);
+  ['P','z','f','Q'].forEach(function(k){var e=$('e'+k);e.hidden=!r.salah[k];e.textContent=r.salah[k]||'';$(k).setAttribute('aria-invalid',!!r.salah[k])});
+  $('putusan').className='putusan '+r.st;$('pj').textContent=(p.contoh.length?'Contoh: ':'')+r.j;$('pk').textContent=r.k;
+  var fs=bebas(r.fs);
+  $('hH').innerHTML=r.He===null?'–':fm(r.He)+' <small>m</small>';$('hHk').textContent='setara '+fs+' Hz, syarat '+bebas(r.Hs)+' m';
+  $('hQ').innerHTML=r.Qe===null?'–':fm(r.Qe)+' <small>L/dtk</small>';$('hQk').textContent='setara '+fs+' Hz, syarat '+bebas(r.Qs)+' L/dtk';
+  var L=[];
+  if(r.P!==null)L.push(['Tekanan ke meter',bebas(r.P)+' × '+bebas(M[sp()])+' = '+fm(turun(r.Pm))+' m']);
+  if(r.H!==null){L.push(['Tambah z',fm(turun(r.Pm))+' + '+bebas(r.z)+' = '+fm(turun(r.Pm+r.z))+' m']);if(r.hf||r.hv)L.push(['Tambah gesekan dan kecepatan',fm(turun(r.H))+' m'])}
+  if(r.He!==null)L.push(['Setara '+fs+' Hz',fm(turun(r.H))+' × ('+fs+' ÷ '+bebas(r.f)+')² = '+fm(r.He)+' m']);
+  if(r.Q!==null)L.push(['Debit terukur',fm(turun(r.Q))+' L/dtk']);
+  if(r.Qe!==null)L.push(['Debit setara '+fs+' Hz',fm(turun(r.Q))+' × ('+fs+' ÷ '+bebas(r.f)+') = '+fm(r.Qe)+' L/dtk']);
+  $('langkah').innerHTML=L.map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('');
+  var W=[],C=contoh(p);if(C)W.push('<b>'+C+'</b>');
+  if(r.Pmin!==null&&r.Pmin>0)W.push('Pada '+bebas(r.f)+' Hz, manometer harus menunjuk minimal <b>'+fm(r.Pmin,ds())+' '+sP+'</b> dan debit minimal <b>'+fm(naik(r.Qs*r.f/r.fs,.1))+' L/dtk</b>.');
+  if(r.He!==null&&r.teliti&&Math.abs(r.He-r.Hs)<=r.teliti)W.push('Selisih head masih dalam batas ketelitian manometer (±'+fm(r.teliti)+' m). Ulangi dengan manometer terkalibrasi.');
+  if(r.f&&Math.abs(r.f/r.fs-1)>.1)W.push('Frekuensi jauh dari '+fs+' Hz, jadi penyetaraannya kurang teliti.');
+  if(r.z!==null&&r.z<=0)W.push('z nol atau minus berarti manometer tidak lebih tinggi dari muka air. Pastikan ini benar.');
+  $('pesan').innerHTML=W.map(function(x){return '<li>'+x+'</li>'}).join('');$('pesan').hidden=!W.length;
+  $('kirim').disabled=r.P===null&&r.z===null&&r.f===null&&r.Q===null;$('kirim').style.opacity=$('kirim').disabled?.5:1;
+}
+function muat(){
+  var p=S.pompa[S.i];
+  DATA.forEach(function(k){$(k).value=p[k]});SET.forEach(function(k){$(k).value=S.set[k]});
+  $('satP').value=sp();$('satQ').value=p.satQ;
+  document.querySelectorAll('[data-pompa]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.pompa===S.i)});
+  document.querySelectorAll('[data-cara]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cara===p.cara)});
+  $('cMeter').hidden=p.cara!=='meter';$('cTangki').hidden=p.cara==='meter';
+  tampil();
+}
+function nyata(k){var p=S.pompa[S.i];p.contoh=p.contoh.filter(function(x){return x!==k})}
+function ubah(){S.pompa[S.i].jam=new Date().toISOString();$('info').textContent='';simpan();tampil()}
+DATA.forEach(function(k){$(k).addEventListener('input',function(){S.pompa[S.i][k]=this.value;nyata(k);ubah()})});
+SET.forEach(function(k){$(k).addEventListener('input',function(){S.set[k]=this.value;simpan();tampil()})});
+$('satP').addEventListener('change',function(){var p=S.pompa[S.i];p.satP=this.value;p.maks=MAKS[p.satP];ubah();muat()});
+$('satQ').addEventListener('change',function(){S.pompa[S.i].satQ=this.value;ubah()});
+document.querySelectorAll('[data-pompa]').forEach(function(b){b.onclick=function(){S.i=+b.dataset.pompa;$('info').textContent='';simpan();muat()}});
+document.querySelectorAll('[data-cara]').forEach(function(b){b.onclick=function(){S.pompa[S.i].cara=b.dataset.cara;nyata('Q');ubah();muat()}});
+function setP(v){var mx=hitung(S.pompa[S.i]).maks,l=LANG[sp()];v=Math.max(0,Math.min(mx,Math.round(v/l)*l));S.pompa[S.i].P=$('P').value=fm(v,ds());nyata('P');ubah()}
+var kini=function(){var v=n(S.pompa[S.i].P);return ok(v)?v:0};
+document.querySelectorAll('[data-geser]').forEach(function(b){b.onclick=function(){setP(kini()+b.dataset.geser*LANG[sp()])}});
+var g=$('pegang'),tarik=false;
+g.addEventListener('pointerdown',function(e){tarik=true;g.setPointerCapture(e.pointerId);$('dial').classList.add('geser');e.preventDefault()});
+g.addEventListener('pointermove',function(e){if(!tarik)return;var b=$('dial').getBoundingClientRect(),a=Math.atan2(e.clientX-b.left-b.width/2,b.top+b.height/2-e.clientY)*180/Math.PI,mx=hitung(S.pompa[S.i]).maks,l=A(kini(),mx);if(Math.abs(a-l)>180)a=l<0?-135:135;setP((Math.max(-135,Math.min(135,a))+135)/270*mx)});
+['pointerup','pointercancel'].forEach(function(x){g.addEventListener(x,function(){tarik=false;$('dial').classList.remove('geser')})});
+g.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();setP(kini()+d*LANG[sp()])}});
+function ganti(isi,kata){var i=S.i,lama=S.pompa[i],ada=['P','z','f','Q','D','dh','t'].some(function(k){return lama[k]});S.pompa[i]=Object.assign(baru(),isi);simpan();muat();$('info').innerHTML=ada?kata+' <button type="button" id="batal">Batalkan</button>':'';if(ada)$('batal').onclick=function(){S.pompa[i]=lama;S.i=i;simpan();muat();$('info').textContent=''}}
+$('contoh').onclick=function(){ganti({P:'16,5',z:'3',f:'47,9',Q:'38,5',contoh:['P','z','f','Q']},'Isian Pompa '+(S.i+1)+' diganti contoh.')};
+$('kosong').onclick=function(){ganti({},'Pompa '+(S.i+1)+' dikosongkan.')};
+function teks(){
+  var p=S.pompa[S.i],r=hitung(p),x=['Hasil ukur head, Pompa '+(S.i+1)];
+  if(p.jam)x.push('Diisi: '+new Date(p.jam).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}));
+  x.push('','Tekanan: '+(r.P===null?'belum diukur':bebas(r.P)+' '+NAMA[sp()]),'z: '+(r.z===null?'belum diukur':bebas(r.z)+' m'),'Frekuensi: '+(r.f===null?'belum diukur':bebas(r.f)+' Hz'),'Debit: '+(r.Q===null?'belum diukur':fm(turun(r.Q))+' L/dtk'+(p.cara==='tangki'?' (dari naiknya air reservoir)':'')));
+  if(r.H!==null)x.push('','Head terukur: '+fm(turun(r.H))+' m');
+  if(r.He!==null)x.push('Head setara '+bebas(r.fs)+' Hz: '+fm(r.He)+' m (syarat '+bebas(r.Hs)+' m)');
+  if(r.Qe!==null)x.push('Debit setara '+bebas(r.fs)+' Hz: '+fm(r.Qe)+' L/dtk (syarat '+bebas(r.Qs)+' L/dtk)');
+  x.push('',r.j+(/[.?]$/.test(r.j)?' ':'. ')+r.k);if(contoh(p))x.push('',contoh(p)+' Bukan hasil ukur lengkap.');return x.join('\n');
+}
+$('kirim').onclick=function(){
+  var t=teks(),salin=function(){var y=function(){$('info').textContent='Hasil sudah disalin. Tempel di WhatsApp.'};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(y,cara2);else cara2();
+    function cara2(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var b=false;try{b=document.execCommand('copy')}catch(e){}a.remove();b?y():$('info').textContent='Hasil tidak bisa disalin di browser ini.'}};
+  if(navigator.share)navigator.share({text:t}).catch(function(e){if(e.name!=='AbortError')salin()});else salin();
+};
+muat();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
