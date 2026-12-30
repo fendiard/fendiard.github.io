@@ -223,7 +223,7 @@ summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
     <ol>
       <li><h3><b>1</b>Tekanan menjadi meter</h3><p class="eq">h = P × 10</p><p class="ket">Turunan dari h = p ÷ (massa jenis × g), untuk air bersih dan manometer kg/cm². <a href="#asal">Asal angkanya</a></p><p class="sumber">Sumber: <a href="https://www.pumps.org/wp-content/uploads/2025/02/PSC-Exam-Formula-Reference-Sheet.pdf" target="_blank" rel="noopener">Hydraulic Institute, lembar rumus hal. 1</a>; <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" target="_blank" rel="noopener">NIST SP 811, tabel tekanan</a></p></li>
       <li><h3><b>2</b>Head terukur</h3><p class="eq">H = h + z</p><p class="ket">Bentuk lengkap: H = h + z + h<sub>f</sub> + v²/2g. Pompa terendam, jadi z dihitung dari muka air. Gesekan h<sub>f</sub> dan kecepatan v²/2g menambah head, dan boleh diisi di bagian Syarat.</p><p class="sumber">Sumber: <a href="https://www.pumps.org/wp-content/uploads/2025/02/PSC-Exam-Formula-Reference-Sheet.pdf" target="_blank" rel="noopener">Hydraulic Institute, lembar rumus hal. 4</a></p></li>
-      <li><h3><b>3</b><span>Setara <span class="fs">50</span> Hz</span></h3><p class="eq">H<sub>setara</sub> = H × (<span class="fs">50</span> ÷ f)²<br>Q<sub>setara</sub> = Q × (<span class="fs">50</span> ÷ f)</p><p class="ket">Hukum kesebangunan pompa. Putaran motor dianggap sebanding dengan frekuensi f.</p><p class="sumber">Sumber: <a href="https://www.pumps.org/wp-content/uploads/2025/02/PSC-Exam-Formula-Reference-Sheet.pdf" target="_blank" rel="noopener">Hydraulic Institute, lembar rumus hal. 2</a></p></li>
+      <li><h3><b>3</b><span>Head setara <span class="fs">50</span> Hz</span></h3><p class="eq">H<sub>setara</sub> = H × (<span class="fs">50</span> ÷ f)²</p><p class="ket">Hukum kesebangunan pompa. Putaran motor dianggap sebanding dengan frekuensi f. Debit tidak disetarakan, jadi dinilai sesuai hasil ukur.</p><p class="sumber">Sumber: <a href="https://www.pumps.org/wp-content/uploads/2025/02/PSC-Exam-Formula-Reference-Sheet.pdf" target="_blank" rel="noopener">Hydraulic Institute, lembar rumus hal. 2</a></p></li>
       <li><h3><b>4</b>Debit dari reservoir</h3><p class="eq">Q = luas tangki × air naik ÷ waktu</p><p class="ket">Definisi debit, yaitu volume dibagi waktu. Dipakai kalau flow meter belum siap.</p></li>
       <li><h3>Dasar syarat</h3><p class="ket">Head 174 m dan debit 40 L/dtk dari spesifikasi teknis pekerjaan, yang mengacu ke ISO 9906 untuk toleransi kurva pompa. ISO 9906 ditujukan untuk uji di fasilitas pabrik.</p><p class="sumber">Sumber: <a href="https://www.iso.org/standard/41202.html" target="_blank" rel="noopener">ISO 9906:2012</a></p></li>
     </ol>
@@ -324,7 +324,7 @@ function hitung(p){
   if(P!==null&&(isNaN(P)||P<0)){r.salah.P='Tulis angka saja, misalnya 16,5.';P=null}else if(P!==null&&P>maks){r.salah.P='Melebihi skala manometer ('+bebas(maks)+' kg/cm²).';P=null}
   if(z!==null&&(isNaN(z)||Math.abs(z)>100)){r.salah.z='Tulis dalam meter, misalnya 3,2.';z=null}
   if(f!==null&&(isNaN(f)||f<20||f>70)){r.salah.f='Isi antara 20 dan 70 Hz.';f=null}
-  if(p.cara==='meter'){Q=n(p.Q);if(Q!==null&&(isNaN(Q)||Q<0)){r.salah.Q='Tulis angka saja, misalnya 38,5.';Q=null}if(Q!==null&&p.satQ==='m3h')Q=Q/3.6}
+  if(p.cara==='meter'){Q=n(p.Q);if(Q!==null&&(isNaN(Q)||Q<0)){r.salah.Q='Tulis angka saja, misalnya 40,5.';Q=null}if(Q!==null&&p.satQ==='m3h')Q=Q/3.6}
   else{var D=n(p.D),h=n(p.dh),t=n(p.t);if([D,h,t].some(function(v){return v!==null&&(isNaN(v)||v<=0)}))r.salah.Q='Ketiga angka harus lebih dari 0.';else if(ok(D)&&ok(h)&&ok(t))Q=Math.PI/4*D*D*(h/100)*1000/(t*60)}
   r.P=P;r.z=z;r.f=f;r.Q=Q;r.Hs=Hs;r.Qs=Qs;r.fs=fs;r.maks=maks;
   r.hf=ok(s.hf)&&s.hf>0?s.hf:0;r.hv=0;
@@ -333,7 +333,7 @@ function hitung(p){
   r.H=P===null||z===null?null:r.Pm+z+r.hf+r.hv;
   var k=f?fs/f:null;
   r.He=r.H===null||!k?null:turun(r.H*k*k);
-  r.Qe=Q===null||!k?null:turun(Q*k);
+  r.Qe=Q===null?null:turun(Q);  // debit dinilai apa adanya, tidak disetarakan ke frekuensi acuan
   r.Pmin=k&&z!==null?naik((Hs/(k*k)-z-r.hf-r.hv)/M,LANG):null;
   r.teliti=ok(s.kelas)&&k?s.kelas/100*maks*M*k*k:0;
   var kurang=[];if(P===null)kurang.push('tekanan');if(z===null)kurang.push('z');if(f===null)kurang.push('frekuensi');if(Q===null)kurang.push('debit');
@@ -385,18 +385,17 @@ function tampil(){
   $('pd').hidden=!r.d;$('pd').textContent=r.d||'';$('pd').className='catat '+(r.dst||'');$('tanda').hidden=r.He===null;if(r.He!==null)$('tanda').style.left=Math.max(3,Math.min(97,50+(r.He-r.Hs)*1.25))+'%';
   var fs=bebas(r.fs);
   $('hH').innerHTML=r.He===null?'–':fm(r.He)+' <small>m</small>';$('hHk').textContent='minimal '+bebas(r.Hs)+' m, setara '+fs+'\u00a0Hz';
-  $('hQ').innerHTML=r.Qe===null?'–':fm(r.Qe)+' <small>L/dtk</small>';$('hQk').textContent='minimal '+bebas(r.Qs)+' L/dtk, setara '+fs+'\u00a0Hz';
+  $('hQ').innerHTML=r.Qe===null?'–':fm(r.Qe)+' <small>L/dtk</small>';$('hQk').textContent='minimal '+bebas(r.Qs)+' L/dtk, hasil ukur'+(r.f===null?'':' di '+bebas(r.f)+'\u00a0Hz');
   var L=[];
   if(r.P!==null)L.push([1,'Tekanan menjadi meter',bebas(r.P)+' × '+M+' = '+fm(turun(r.Pm))+' m']);
   if(r.H!==null){L.push([2,'Head terukur',fm(turun(r.Pm))+' + '+bebas(r.z)+' = '+fm(turun(r.Pm+r.z))+' m']);if(r.hf||r.hv)L.push([2,'Ditambah gesekan dan kecepatan',fm(turun(r.H))+' m'])}
   if(r.He!==null)L.push([3,'Head setara '+fs+' Hz',fm(turun(r.H))+' × ('+fs+' ÷ '+bebas(r.f)+')² = '+fm(r.He)+' m']);
-  if(r.Q!==null&&(p.cara==='tangki'||p.satQ==='m3h'))L.push([p.cara==='tangki'?4:'','Debit terukur',fm(turun(r.Q))+' L/dtk']);
-  if(r.Qe!==null)L.push([3,'Debit setara '+fs+' Hz',fm(turun(r.Q))+' × ('+fs+' ÷ '+bebas(r.f)+') = '+fm(r.Qe)+' L/dtk']);
+  if(r.Q!==null&&(p.cara==='tangki'||p.satQ==='m3h'))L.push([p.cara==='tangki'?4:'','Debit terukur',fm(r.Qe)+' L/dtk']);
   $('langkah').innerHTML=L.map(function(x){return '<li>'+(x[0]?'<b>'+x[0]+'</b>':'<i></i>')+'<span>'+x[1]+'</span><span>'+x[2]+'</span></li>'}).join('');
   document.querySelectorAll('.fs').forEach(function(e){e.textContent=fs});
   window.UKUR={i:S.i,P:r.P,maks:r.maks,tP:r.P===null?'':bebas(r.P)+' '+sP,tz:r.z===null?'':bebas(r.z)+' m',tf:r.f===null?'':bebas(r.f)+' Hz',tQ:r.Q===null?'':fm(turun(r.Q))+' L/dtk'};if(window.TigaD)TigaD.set(window.UKUR);
   var W=[],C=contoh(p);if(C)W.push('<b>'+C+'</b>');
-  if(r.Pmin!==null&&r.Pmin>0)W.push('Pada '+bebas(r.f)+' Hz, manometer harus menunjuk minimal <b>'+fm(r.Pmin)+' '+sP+'</b> dan debit minimal <b>'+fm(naik(r.Qs*r.f/r.fs,.1))+' L/dtk</b>.');
+  if(r.Pmin!==null&&r.Pmin>0)W.push('Pada '+bebas(r.f)+' Hz, manometer harus menunjuk minimal <b>'+fm(r.Pmin)+' '+sP+'</b>.');
   if(r.He!==null&&r.teliti&&Math.abs(r.He-r.Hs)<=r.teliti)W.push('Selisih head masih dalam batas ketelitian manometer (±'+fm(r.teliti)+' m). Ulangi dengan manometer terkalibrasi.');
   if(r.f&&Math.abs(r.f/r.fs-1)>.1)W.push('Frekuensi jauh dari '+fs+' Hz, jadi penyetaraannya kurang teliti.');
   if(r.z!==null&&r.z<=0)W.push('z nol atau minus berarti manometer tidak lebih tinggi dari muka air. Pastikan ini benar.');
@@ -435,7 +434,7 @@ g.addEventListener('pointermove',function(e){if(!tarik)return;var b=$('dial').ge
 ['pointerup','pointercancel'].forEach(function(x){g.addEventListener(x,function(){tarik=false;$('dial').classList.remove('geser')})});
 g.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();setP(kini()+d*LANG)}});
 function ganti(isi,kata){var i=S.i,lama=S.pompa[i],ada=['P','z','f','Q','D','dh','t'].some(function(k){return lama[k]});S.pompa[i]=Object.assign(baru(),isi,{panel:lama.panel});simpan();pilih(null);$('info').innerHTML=ada?kata+' <button type="button" id="batal">Batalkan</button>':'';if(ada)$('batal').onclick=function(){lama.panel=S.pompa[i].panel;S.pompa[i]=lama;S.i=i;simpan();muat();$('info').textContent=''}}
-$('contoh').onclick=function(){ganti({P:'16,5',z:'3',f:'47,9',Q:'38,5',contoh:['P','z','f','Q']},'Isian Pompa '+(S.i+1)+' diganti contoh.')};
+$('contoh').onclick=function(){ganti({P:'16,5',z:'3',f:'47,9',Q:'40',contoh:['P','z','f','Q']},'Isian Pompa '+(S.i+1)+' diganti contoh.')};
 $('kosong').onclick=function(){ganti({},'Pompa '+(S.i+1)+' dikosongkan.')};
 function teks(){
   var p=S.pompa[S.i],r=hitung(p),x=['Hasil ukur head, Pompa '+(S.i+1)];
@@ -443,7 +442,6 @@ function teks(){
   x.push('','Tekanan: '+(r.P===null?'belum diukur':bebas(r.P)+' '+SAT),'z: '+(r.z===null?'belum diukur':bebas(r.z)+' m'),'Frekuensi: '+(r.f===null?'belum diukur':bebas(r.f)+' Hz'),'Debit: '+(r.Q===null?'belum diukur':fm(turun(r.Q))+' L/dtk'+(p.cara==='tangki'?' (dari naiknya air reservoir)':'')));
   if(r.H!==null)x.push('','Head terukur: '+fm(turun(r.H))+' m');
   if(r.He!==null)x.push('Head setara '+bebas(r.fs)+' Hz: '+fm(r.He)+' m (minimal '+bebas(r.Hs)+' m)');
-  if(r.Qe!==null)x.push('Debit setara '+bebas(r.fs)+' Hz: '+fm(r.Qe)+' L/dtk (minimal '+bebas(r.Qs)+' L/dtk)');
   x.push('',r.j+(/[.?]$/.test(r.j)?' ':'. ')+r.k+(r.d?' '+r.d:''));if(contoh(p))x.push('',contoh(p)+' Bukan hasil ukur lengkap.');return x.join('\n');
 }
 function bagikan(t,info){
