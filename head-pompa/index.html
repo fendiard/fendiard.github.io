@@ -114,7 +114,8 @@ label,.label{display:block;font-weight:700}
 .tanpa::after{content:"Browser ini tidak mendukung gambar 3D.";display:block;padding:40px 20px;text-align:center;font-weight:700}
 .vsd{grid-column:1/-1;display:grid;gap:22px;border-top:2px solid var(--tinta);padding-top:26px;scroll-margin-top:0}
 .vsd h2{font-size:clamp(25px,3vw,34px)}
-.vsd h3{font-size:21px;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.vsd h3{font-size:21px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:10px}
+.vsd h3 span:not(.cip){flex:0 1 auto;max-width:calc(100% - 42px)}
 .vsd h3 b{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pita);font-size:18px;padding-top:2px}
 .bacavsd{display:grid;gap:20px 32px;align-items:start}
 .lcd{background:var(--tinta);border-radius:16px;padding:16px;max-width:420px}
@@ -245,7 +246,7 @@ summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
     <div><h2 id="jv">Kesesuaian panel dan VSD <span id="vPompa"></span></h2><p class="ket">Dibandingkan dengan Spesifikasi Teknis pasal 22.1.2 dan 22.1.3 (hal. 223 sampai 225), serta daftar merek pasal 22.2.8 (hal. 237).</p></div>
     <div class="putusan" id="vPutusan" role="status"><b id="vJ"></b><span id="vK"></span></div>
     <div>
-      <h3><b>1</b>Baca layar VSD saat pompa jalan</h3>
+      <h3><b>1</b><span>Baca layar VSD saat pompa jalan</span></h3>
       <div class="bacavsd">
         <div>
           <div class="lcd"><div class="layar">
@@ -270,12 +271,12 @@ summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
       </details>
     </div>
     <div>
-      <h3><b>2</b>Cocokkan pelat nama dan dokumen VSD</h3>
+      <h3><b>2</b><span>Cocokkan pelat nama dan dokumen VSD</span></h3>
       <p class="kelistrikan">Pintu panel dibuka oleh teknisi panel. Foto dari luar dan jangan menyentuh bagian dalam, karena masih bertegangan.</p>
       <ul class="cekvsd" id="vCek" style="margin-top:12px"></ul>
     </div>
     <div>
-      <h3><b>3</b>Cek pintu dan isi panel <span class="cip" id="vHitung"></span></h3>
+      <h3><b>3</b><span>Cek pintu dan isi panel</span><span class="cip" id="vHitung"></span></h3>
       <ul class="cekvsd" id="vPanel"></ul>
     </div>
     <div class="aksi"><button type="button" class="utama" id="vKirim">Kirim hasil cek panel</button><button type="button" id="vKosong">Kosongkan cek panel</button></div>
