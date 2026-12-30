@@ -112,15 +112,51 @@ label,.label{display:block;font-weight:700}
 .zoom button{width:48px;height:48px;border-radius:8px;border:2px solid var(--tinta);background:#fff;font-size:26px;font-weight:600;line-height:1}
 .tanpa #kanvas,.tanpa .zoom{display:none}
 .tanpa::after{content:"Browser ini tidak mendukung gambar 3D.";display:block;padding:40px 20px;text-align:center;font-weight:700}
+.vsd{grid-column:1/-1;display:grid;gap:22px;border-top:2px solid var(--tinta);padding-top:26px;scroll-margin-top:0}
+.vsd h2{font-size:clamp(25px,3vw,34px)}
+.vsd h3{font-size:21px;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.vsd h3 b{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pita);font-size:18px;padding-top:2px}
+.bacavsd{display:grid;gap:20px 32px;align-items:start}
+.lcd{background:var(--tinta);border-radius:16px;padding:16px;max-width:420px}
+.layar{background:#e6f0e2;border-radius:6px;padding:8px 14px 6px}
+.layar label{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:19px}
+.layar input{width:100%;height:50px;border:0;border-bottom:2px dashed var(--garis);background:none;text-align:right;font-size:31px;font-weight:700;padding:6px 2px 0;border-radius:0}
+.layar .bawahlcd{grid-template-columns:minmax(0,1fr) 100px 1fr}
+.layar .bawahlcd input{font-size:22px;height:46px}
+.lampu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:420px}
+.lampu label{font-size:15px;text-align:center}
+.lampu input,.inom input{width:100%;height:50px;border:4px solid var(--merah);border-radius:26px;text-align:center;font-size:20px;font-weight:700;background:#fff;padding:3px 6px 0;margin-top:4px}
+.lampu label+label input{border-color:#d9a400}
+.lampu label+label+label input{border-color:var(--hijau)}
+.inom{margin-top:14px;max-width:420px}
+.inom input{border:2px solid var(--garis);border-radius:8px;text-align:left;padding-left:12px}
+.nilai,.cekvsd{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--garis)}
+.nilai li{border-top:1px solid var(--garis);padding:12px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.nilai p{grid-column:1/-1}
+.nilai strong,.cekvsd strong{font-size:18px}
+.cip{border-radius:20px;padding:5px 14px 3px;font-size:15px;font-weight:700;background:var(--lembut);white-space:nowrap}
+.cip.ya{background:var(--hijau);color:#fff}.cip.tidak{background:var(--merah);color:#fff}.cip.cek{background:var(--pita)}
+.cekvsd li{border-top:1px solid var(--garis);padding:12px 0 11px;display:grid;gap:8px 20px;align-items:center}
+.cekvsd input{width:100%;height:48px;border:2px solid var(--garis);border-radius:8px;background:#fff;padding:3px 12px 0}
+.cekvsd .pilih{margin:0}
+.cekvsd .pilih button{min-height:48px;min-width:92px}
+.cekvsd [data-nilai=ya][aria-pressed=true]{background:var(--hijau);border-color:var(--hijau)}
+.cekvsd [data-nilai=tidak][aria-pressed=true]{background:var(--merah);border-color:var(--merah)}
+.kelistrikan{background:#fff3cf;border-radius:8px;padding:10px 14px 8px}
+.arti{display:grid;gap:8px 28px;margin:0}
+.arti dt{font-weight:700}.arti dd{margin:0}
+.lanjutvsd{display:inline-flex;align-items:center;min-height:46px}
 details{margin-top:12px;border-top:1px solid var(--garis);padding-top:4px}
 summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
 .set{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;align-items:end;padding:4px 0 12px}
 .set label{font-size:15px}
-#info button{min-height:44px;padding:4px 14px;margin-left:6px;border:2px solid var(--tinta);border-radius:8px;background:#fff;font-weight:700;color:var(--tinta)}
+#info button,#vInfo button{min-height:44px;padding:4px 14px;margin-left:6px;border:2px solid var(--tinta);border-radius:8px;background:#fff;font-weight:700;color:var(--tinta)}
 @media(max-width:379px){.isi{flex-wrap:wrap}.isi input{flex:1 1 90px}.isi select{flex:1 1 100%}}
-@media(max-width:639px){#kanvas{height:46vh;min-height:320px}header nav a:not([href="rumus/"]){display:none}h1{font-size:21px}.tab button{padding:8px 12px 6px}header{padding-top:8px;padding-bottom:8px;gap:8px}main{padding-top:0}.adegan{margin:0 calc(var(--tepi)*-1);gap:14px}.adegan #tigad{border-radius:0}.panel{padding:0 var(--tepi)}}
+@media(max-width:639px){#kanvas{height:46vh;min-height:320px}header nav a:not([href="rumus/"]):not([href="#vsd"]){display:none}h1{font-size:21px}.tab button{padding:8px 12px 6px}header{padding-top:8px;padding-bottom:8px;gap:8px}main{padding-top:0}.adegan{margin:0 calc(var(--tepi)*-1);gap:14px}.adegan #tigad{border-radius:0}.panel{padding:0 var(--tepi)}}
 @media(min-width:700px){main{grid-template-columns:1fr 1fr;gap:32px}.adegan,.bawah{grid-column:1/-1}.rumus{grid-row:span 2}}
 @media(min-width:1000px){main{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:32px 32px}.rumus{grid-row:auto}.adegan{grid-template-columns:minmax(0,1fr) 372px}}
+@media(min-width:760px){.cekvsd li{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto}.arti{grid-template-columns:1fr 1fr}.bacavsd{grid-template-columns:340px minmax(0,1fr)}}
+@media(min-width:1000px){.bacavsd{grid-template-columns:420px minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){#jarum{transition:transform .25s}.geser #jarum{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -128,7 +164,7 @@ summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
 <body>
 <header>
   <h1>Kalkulator Head Pompa</h1>
-  <nav aria-label="Bagian halaman"><a href="rumus/">Paparan rumus</a><a href="#rumus">Rumus</a><a href="#asal">Asal angka 10</a></nav>
+  <nav aria-label="Bagian halaman"><a href="rumus/">Paparan rumus</a><a href="#rumus">Rumus</a><a href="#asal">Asal angka 10</a><a href="#vsd">Cek panel VSD</a></nav>
   <div class="tab" role="group" aria-label="Pilih pompa"><button type="button" data-pompa="0">Pompa 1</button><button type="button" data-pompa="1">Pompa 2</button></div>
 </header>
 <main>
@@ -169,6 +205,7 @@ summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
       <div class="dua"><div><h2>Head</h2><p class="angka" id="hH"></p><p class="ket" id="hHk"></p></div><div><h2>Debit</h2><p class="angka" id="hQ"></p><p class="ket" id="hQk"></p></div></div>
       <div class="aksi"><button type="button" class="utama" id="kirim">Kirim hasil</button><button type="button" id="contoh">Isi contoh</button><button type="button" id="kosong">Kosongkan</button></div>
       <p class="ket" id="info" role="status"></p>
+      <a class="lanjutvsd" href="#vsd">Lanjut cek panel VSD</a>
     </div>
   </section>
 
@@ -204,6 +241,47 @@ summary{font-weight:700;padding:12px 0 8px;cursor:pointer;min-height:44px}
     <p class="sumber">Sumber: <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" target="_blank" rel="noopener">NIST SP 811, tabel tekanan</a></p>
   </section>
 
+  <section class="vsd" id="vsd" aria-labelledby="jv">
+    <div><h2 id="jv">Kesesuaian panel dan VSD <span id="vPompa"></span></h2><p class="ket">Dibandingkan dengan Spesifikasi Teknis pasal 22.1.2 dan 22.1.3 (hal. 223 sampai 225), serta daftar merek pasal 22.2.8 (hal. 237).</p></div>
+    <div class="putusan" id="vPutusan" role="status"><b id="vJ"></b><span id="vK"></span></div>
+    <div>
+      <h3><b>1</b>Baca layar VSD saat pompa jalan</h3>
+      <div class="bacavsd">
+        <div>
+          <div class="lcd"><div class="layar">
+            <label><input data-v="rpm" inputmode="decimal" autocomplete="off" aria-label="Putaran di layar VSD"><span>RPM</span></label>
+            <label><input data-v="A" inputmode="decimal" autocomplete="off" aria-label="Arus di layar VSD"><span>A</span></label>
+            <label><input id="vF" inputmode="decimal" autocomplete="off" aria-label="Frekuensi di layar VSD"><span>Hz</span></label>
+            <label class="bawahlcd"><span></span><input data-v="dc" inputmode="decimal" autocomplete="off" aria-label="Tegangan di bagian bawah layar VSD"><span>V</span></label>
+          </div></div>
+          <div class="lampu" role="group" aria-label="Lampu tegangan di pintu panel"><label>Lampu R (V)<input data-v="R" inputmode="decimal" autocomplete="off"></label><label>Lampu S (V)<input data-v="S" inputmode="decimal" autocomplete="off"></label><label>Lampu T (V)<input data-v="T" inputmode="decimal" autocomplete="off"></label></div>
+          <div class="inom"><label>Arus nominal motor (A)<input data-v="In" inputmode="decimal" autocomplete="off"></label><p class="ket">Dari pelat nama atau data pabrik motor.</p></div>
+        </div>
+        <ul class="nilai" id="vNilai"></ul>
+      </div>
+      <details><summary>Arti angka di layar VSD</summary>
+        <dl class="arti">
+          <div><dt>RPM</dt><dd>Putaran motor. Angka kecil di kanan atas adalah putaran yang diminta. Spesifikasi Teknis tidak memberi syarat RPM.</dd></div>
+          <div><dt>A</dt><dd>Arus yang sedang dipakai motor. Angka ini berubah mengikuti beban.</dd></div>
+          <div><dt>Hz</dt><dd>Frekuensi yang dikirim VSD ke motor. Makin tinggi Hz, makin cepat putarannya.</dd></div>
+          <div><dt>V di bagian bawah</dt><dd>Tegangan DC di dalam VSD, bukan tegangan listrik masuk, jadi wajar lebih dari 500 V. <span id="vDC"></span></dd></div>
+        </dl>
+        <p class="sumber" style="padding:10px 0 12px">Sumber: <a href="https://vallder.com/wp-content/uploads/2024/02/ES350_580_850-settings-manual.pdf" target="_blank" rel="noopener">manual setelan VSD Cumark ES350/580/850</a></p>
+      </details>
+    </div>
+    <div>
+      <h3><b>2</b>Cocokkan pelat nama dan dokumen VSD</h3>
+      <p class="kelistrikan">Pintu panel dibuka oleh teknisi panel. Foto dari luar dan jangan menyentuh bagian dalam, karena masih bertegangan.</p>
+      <ul class="cekvsd" id="vCek" style="margin-top:12px"></ul>
+    </div>
+    <div>
+      <h3><b>3</b>Cek pintu dan isi panel <span class="cip" id="vHitung"></span></h3>
+      <ul class="cekvsd" id="vPanel"></ul>
+    </div>
+    <div class="aksi"><button type="button" class="utama" id="vKirim">Kirim hasil cek panel</button><button type="button" id="vKosong">Kosongkan cek panel</button></div>
+    <p class="ket" id="vInfo" role="status"></p>
+  </section>
+
   <section class="bawah">
     <p class="ket">Letak dan elevasi pada gambar 3D mengikuti gambar kerja BC-001, BC-002, BC-009, BC-032, BC-033, RP-001, dan RP-003. <span id="letakmano"></span>Manometer digambar lebih besar supaya terlihat, dinding dan tanah sebagian dibuka. Menurut gambar, sumbu pipa keluar sekitar 3,4 m di atas muka air rencana +72,75, tetapi z tetap harus diukur di lapangan.</p>
     <details><summary>Syarat dan ketelitian alat</summary>
@@ -225,10 +303,10 @@ var $=function(i){return document.getElementById(i)};
 // Manometer di lapangan memakai kg/cm². 1 kg/cm² = 10 m air.
 var M=10, SAT='kg/cm²', LANG=.1;
 var DATA=['P','z','f','Q','D','dh','t','maks'], HS=174, SET=['Qs','fs','kelas','hf','dp'];
-var baru=function(){return {P:'',z:'',f:'',Q:'',D:'',dh:'',t:'',cara:'meter',satQ:'ls',jam:'',maks:'25',contoh:[]}};
+var baru=function(){return {P:'',z:'',f:'',Q:'',D:'',dh:'',t:'',cara:'meter',satQ:'ls',jam:'',maks:'25',contoh:[],panel:{cek:{},cat:{}}}};
 var S={i:0,pompa:[baru(),baru()],set:{Qs:'40',fs:'50',kelas:'1,5',hf:'',dp:''}};
 var KUNCI='kalkulator-head-pompa';
-try{var l=JSON.parse(localStorage.getItem(KUNCI));if(l&&l.pompa&&l.pompa.length===2){S.i=l.i?1:0;S.pompa=l.pompa.map(function(p){p=Object.assign(baru(),p);if(p.satP&&p.satP!=='kg')p.maks='25';delete p.satP;return p});Object.assign(S.set,l.set)}}catch(e){}
+try{var l=JSON.parse(localStorage.getItem(KUNCI));if(l&&l.pompa&&l.pompa.length===2){S.i=l.i?1:0;S.pompa=l.pompa.map(function(p){p=Object.assign(baru(),p);if(p.satP&&p.satP!=='kg')p.maks='25';delete p.satP;p.panel=Object.assign({cek:{},cat:{}},p.panel);return p});Object.assign(S.set,l.set)}}catch(e){}
 var simpan=function(){try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch(e){}};
 // '' -> null, teks salah -> NaN
 var n=function(s){s=String(s==null?'':s).trim().replace(',','.');if(s==='')return null;return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
@@ -333,10 +411,10 @@ function muat(){
   document.querySelectorAll('[data-pompa]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.pompa===S.i)});
   document.querySelectorAll('[data-cara]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cara===p.cara)});
   $('cMeter').hidden=p.cara!=='meter';$('cTangki').hidden=p.cara==='meter';
-  tampil();
+  tampil();muatVSD();
 }
 function nyata(k){var p=S.pompa[S.i];p.contoh=p.contoh.filter(function(x){return x!==k})}
-function ubah(){S.pompa[S.i].jam=new Date().toISOString();$('info').textContent='';simpan();tampil()}
+function ubah(){S.pompa[S.i].jam=new Date().toISOString();$('info').textContent='';simpan();tampil();tampilVSD()}
 DATA.forEach(function(k){$(k).addEventListener('input',function(){S.pompa[S.i][k]=this.value;nyata(k);ubah()})});
 SET.forEach(function(k){$(k).addEventListener('input',function(){S.set[k]=this.value;simpan();tampil()})});
 $('satQ').addEventListener('change',function(){S.pompa[S.i].satQ=this.value;ubah()});
@@ -355,7 +433,7 @@ g.addEventListener('pointerdown',function(e){tarik=true;g.setPointerCapture(e.po
 g.addEventListener('pointermove',function(e){if(!tarik)return;var b=$('dial').getBoundingClientRect(),a=Math.atan2(e.clientX-b.left-b.width/2,b.top+b.height/2-e.clientY)*180/Math.PI,mx=hitung(S.pompa[S.i]).maks,l=A(kini(),mx);if(Math.abs(a-l)>180)a=l<0?-135:135;setP((Math.max(-135,Math.min(135,a))+135)/270*mx)});
 ['pointerup','pointercancel'].forEach(function(x){g.addEventListener(x,function(){tarik=false;$('dial').classList.remove('geser')})});
 g.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();setP(kini()+d*LANG)}});
-function ganti(isi,kata){var i=S.i,lama=S.pompa[i],ada=['P','z','f','Q','D','dh','t'].some(function(k){return lama[k]});S.pompa[i]=Object.assign(baru(),isi);simpan();pilih(null);$('info').innerHTML=ada?kata+' <button type="button" id="batal">Batalkan</button>':'';if(ada)$('batal').onclick=function(){S.pompa[i]=lama;S.i=i;simpan();muat();$('info').textContent=''}}
+function ganti(isi,kata){var i=S.i,lama=S.pompa[i],ada=['P','z','f','Q','D','dh','t'].some(function(k){return lama[k]});S.pompa[i]=Object.assign(baru(),isi,{panel:lama.panel});simpan();pilih(null);$('info').innerHTML=ada?kata+' <button type="button" id="batal">Batalkan</button>':'';if(ada)$('batal').onclick=function(){lama.panel=S.pompa[i].panel;S.pompa[i]=lama;S.i=i;simpan();muat();$('info').textContent=''}}
 $('contoh').onclick=function(){ganti({P:'16,5',z:'3',f:'47,9',Q:'38,5',contoh:['P','z','f','Q']},'Isian Pompa '+(S.i+1)+' diganti contoh.')};
 $('kosong').onclick=function(){ganti({},'Pompa '+(S.i+1)+' dikosongkan.')};
 function teks(){
@@ -367,11 +445,103 @@ function teks(){
   if(r.Qe!==null)x.push('Debit setara '+bebas(r.fs)+' Hz: '+fm(r.Qe)+' L/dtk (minimal '+bebas(r.Qs)+' L/dtk)');
   x.push('',r.j+(/[.?]$/.test(r.j)?' ':'. ')+r.k+(r.d?' '+r.d:''));if(contoh(p))x.push('',contoh(p)+' Bukan hasil ukur lengkap.');return x.join('\n');
 }
-$('kirim').onclick=function(){
-  var t=teks(),salin=function(){var y=function(){$('info').textContent='Hasil sudah disalin. Tempel di WhatsApp.'};
+function bagikan(t,info){
+  var salin=function(){var y=function(){$(info).textContent='Hasil sudah disalin. Tempel di WhatsApp.'};
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(y,cara2);else cara2();
-    function cara2(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var b=false;try{b=document.execCommand('copy')}catch(e){}a.remove();b?y():$('info').textContent='Hasil tidak bisa disalin di browser ini.'}};
+    function cara2(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var b=false;try{b=document.execCommand('copy')}catch(e){}a.remove();b?y():$(info).textContent='Hasil tidak bisa disalin di browser ini.'}};
   if(navigator.share)navigator.share({text:t}).catch(function(e){if(e.name!=='AbortError')salin()});else salin();
+};
+$('kirim').onclick=function(){bagikan(teks(),'info')};
+
+// ---- Kesesuaian panel dan VSD ----
+var IMAKS=212, MOTOR=[179,222.2], VOLT=[380,440];
+// [kunci, nama, syarat di Spesifikasi Teknis, tempat melihatnya]
+var VSD=[
+ ['daya','Daya VSD','110 kW','Pelat nama VSD'],
+ ['hz','Frekuensi VSD','50 Hz','Pelat nama VSD'],
+ ['volt','Tegangan VSD','3 x 380 sampai 440 V','Pelat nama VSD, bagian input'],
+ ['arus','Arus nominal VSD','212 sampai 190 A, maksimal 212 A','Pelat nama VSD, bagian output'],
+ ['merek','Merek','Setara ABB, Danfoss, Yaskawa','Logo VSD dan surat persetujuan material'],
+ ['ip','Kelas pelindung VSD','IP21','Pelat nama atau brosur pabrik'],
+ ['izin','Sertifikat','CE, cULus, C-Tick','Pelat nama atau sertifikat pabrik'],
+ ['suhu','Suhu dan kelembapan kerja','0 sampai 45 °C, 5 sampai 95%','Brosur atau manual pabrik'],
+ ['usb','Sambungan ke laptop','Lewat kabel Mini USB, untuk setelan dan pemrograman','Port di VSD, coba sambungkan ke laptop'],
+ ['soft','Perangkat lunak','Gratis, dan firmware bisa diperbarui','Tunjukkan aplikasinya di laptop'],
+ ['stok','Unit, suku cadang, dan dukungan teknis','Tersedia di Indonesia','Surat dari distributor'],
+ ['garansi','Garansi VSD','2 tahun, diganti unit baru','Surat atau kartu garansi']];
+var PANEL=[
+ ['pdaya','Daya panel','110 kW, 3 x 380 V, tiga fasa','Pelat nama panel atau gambar panel'],
+ ['box','Kotak panel','Berdiri sendiri, pelat SPCC 1,5 mm, IP42','Ukur tebal pelat, IP dari data pembuat panel'],
+ ['moa','Selector switch','M-O-A','Pintu panel, coba ketiga posisinya'],
+ ['vm','Volt meter','1 buah, dengan selector switch','Pintu panel'],
+ ['am','Ampere meter','3 buah, skala sesuai','Pintu panel'],
+ ['lampu','Lampu dan bunyi tanda','ON, RUN, TRIP, dan Horn','Pintu panel, lakukan tes lampu dan horn'],
+ ['tombol','Tombol','ON, OFF, dan Emergency Stop','Pintu panel'],
+ ['wlc','Water Level Control','Terpasang sebagai pengaman motor','Alat di dalam panel dan elektroda di bak'],
+ ['terang','Penerangan lokal','Terpasang','Di dalam panel'],
+ ['pgaransi','Garansi panel','2 tahun','Surat atau kartu garansi']];
+var CIP={ya:'Sesuai',tidak:'Tidak sesuai',cek:'Perlu penjelasan','':'Belum diisi'};
+function buatCek(id,L){$(id).innerHTML=L.map(function(x){return '<li><div><strong>'+x[1]+'</strong><p>'+x[2]+'</p><p class="ket">Lihat di: '+x[3]+'</p></div><input data-cat="'+x[0]+'" autocomplete="off" placeholder="Yang terbaca" aria-label="Yang terbaca untuk '+x[1]+'"><div class="pilih" role="group" aria-label="'+x[1]+'"><button type="button" data-cek="'+x[0]+'" data-nilai="ya">Sesuai</button><button type="button" data-cek="'+x[0]+'" data-nilai="tidak">Tidak</button></div></li>'}).join('')}
+buatCek('vCek',VSD);buatCek('vPanel',PANEL);
+var angkaV=function(k){var v=n(S.pompa[S.i].panel[k]);return v===null?null:isNaN(v)||v<=0?NaN:v};
+// hasil: [nama, syarat, status, penjelasan]
+function bacaVSD(){
+  var f=hitung(S.pompa[S.i]).f,A=angkaV('A'),I=angkaV('In'),V=['R','S','T'].map(angkaV),L=[],st='',k='',batas=IMAKS,salah='Tulis angka saja, misalnya 174,1.';
+  if(f===null)k='Isi angka Hz di layar.';
+  else if(Math.abs(f-50)<=.25){st='ya';k='VSD jalan di '+bebas(f)+' Hz.'}
+  else if(f<50){st='cek';k='VSD jalan di '+bebas(f)+' Hz. Ini boleh, karena 50 Hz adalah frekuensi nominal dan VSD mengatur di bawahnya. Untuk pembuktian, jalankan di 50 Hz.'}
+  else{st='tidak';k='VSD jalan di '+bebas(f)+' Hz, di atas 50 Hz.'}
+  L.push(['Frekuensi saat jalan','50 Hz',st,k]);
+  st='';k='Isi dari pelat nama motor.';
+  if(I!==null){if(isNaN(I))k=salah;else{st=I>=MOTOR[0]&&I<=MOTOR[1]?'ya':'tidak';k='Arus nominal motor '+bebas(I)+' A.';if(I<IMAKS)batas=I}}
+  L.push(['Arus nominal motor','179 sampai 222,2 A',st,k]);
+  st='';k='Isi angka A di layar.';
+  if(A!==null){if(isNaN(A))k=salah;else{st=A<=batas?'ya':'tidak';
+    k=A<=batas?bebas(A)+' A, atau '+Math.round(A/batas*100)+'% dari batas '+bebas(batas)+' A.':bebas(A)+' A, lewat '+fm(A-batas)+' A dari batas '+bebas(batas)+' A.';
+    if(st==='ya'&&A<MOTOR[0])k+=' Tidak harus masuk 179 sampai 222,2 A, karena itu arus motor pada beban penuh.';
+    if(f&&f<49.75){var B=A*2500/(f*f);k+=' Perkiraan di 50 Hz: sekitar '+Math.round(B)+' A'+(B>batas?', melewati batas. Naikkan bertahap.':'.')}}}
+  L.push(['Arus saat jalan','Maksimal '+bebas(batas)+' A'+(batas<IMAKS?' (arus nominal motor)':' (arus maksimal VSD)'),st,k]);
+  st='';k='Isi angka di lampu R, S, dan T.';
+  if(V.some(function(v){return v!==null&&isNaN(v)}))k=salah.replace('174,1','230');
+  else if(V.every(ok)){var X=V.map(function(v){return Math.round(v*Math.sqrt(3))}),a=Math.min.apply(0,X),b=Math.max.apply(0,X);
+    st=b>VOLT[1]?'tidak':a<VOLT[0]?'cek':'ya';
+    k='Lampu membaca fasa ke netral. Dikali 1,732 menjadi '+(a===b?a:a+' sampai '+b)+' V antarfasa.'+(st==='cek'?' Ada yang di bawah 380 V. Ukur ulang dengan multimeter.':st==='tidak'?' Di atas 440 V.':'')}
+  L.push(['Tegangan masuk','3 x 380 sampai 440 V',st,k]);
+  return L;
+}
+function nilaiVSD(){
+  var c=S.pompa[S.i].panel.cek,L=bacaVSD(),semua=L.map(function(x){return [x[0],x[2]]}).concat(VSD.map(function(x){return [x[1],c[x[0]]||'']}));
+  var N=function(s){return semua.filter(function(x){return x[1]===s}).map(function(x){return x[0]})},t=N('tidak'),k=N('cek'),b=N(''),y=N('ya').length,m=semua.length,r={L:L};
+  if(b.length===m){r.st='';r.j='Belum ada yang dicek';r.k='Mulai dari angka di layar VSD.'}
+  else if(t.length){r.st='tidak';r.j=t.length+' belum sesuai Spesifikasi Teknis';r.k=t.join(', ')+'. '+y+' dari '+m+' sudah sesuai'+(b.length?', '+b.length+' belum dicek.':'.')}
+  else if(b.length){r.st='';r.j=y+' dari '+m+' sudah sesuai';r.k='Belum dicek: '+(b.length>4?b.length+' butir':b.join(', '))+'.'+(k.length?' Perlu penjelasan: '+k.join(', ')+'.':'')}
+  else if(k.length){r.st='';r.j='Tinggal '+k.length+' yang perlu penjelasan';r.k=k.join(', ')+'. Yang lain sudah sesuai Spesifikasi Teknis.'}
+  else{r.st='ya';r.j='VSD sesuai Spesifikasi Teknis';r.k=m+' dari '+m+' butir sesuai.'}
+  return r;
+}
+function tampilVSD(){
+  var q=S.pompa[S.i].panel,r=nilaiVSD(),dc=angkaV('dc');
+  $('vPompa').textContent='Pompa '+(S.i+1);
+  $('vPutusan').className='putusan '+r.st;$('vJ').textContent=r.j;$('vK').textContent=r.k;
+  $('vNilai').innerHTML=r.L.map(function(x){return '<li><strong>'+x[0]+'</strong><span class="cip '+x[2]+'">'+CIP[x[2]]+'</span><p>Syarat: '+x[1]+'</p><p class="ket">'+x[3]+'</p></li>'}).join('');
+  $('vHitung').textContent=PANEL.filter(function(x){return q.cek[x[0]]==='ya'}).length+' dari '+PANEL.length+' sesuai';
+  $('vDC').textContent=ok(dc)?bebas(dc)+' V DC ÷ 1,35 = sekitar '+Math.round(dc/1.35)+' V tegangan masuk.':'Dibagi 1,35, hasilnya kira-kira sama dengan tegangan masuk.';
+  document.querySelectorAll('[data-cek]').forEach(function(b){b.setAttribute('aria-pressed',q.cek[b.dataset.cek]===b.dataset.nilai)});
+  if(document.activeElement!==$('vF'))$('vF').value=S.pompa[S.i].f;
+}
+function muatVSD(){var q=S.pompa[S.i].panel;document.querySelectorAll('[data-v]').forEach(function(e){e.value=q[e.dataset.v]||''});document.querySelectorAll('[data-cat]').forEach(function(e){e.value=q.cat[e.dataset.cat]||''});$('vF').value=S.pompa[S.i].f;tampilVSD()}
+document.querySelectorAll('[data-v]').forEach(function(e){e.addEventListener('input',function(){S.pompa[S.i].panel[e.dataset.v]=e.value;simpan();tampilVSD()})});
+document.querySelectorAll('[data-cat]').forEach(function(e){e.addEventListener('input',function(){S.pompa[S.i].panel.cat[e.dataset.cat]=e.value;simpan()})});
+document.querySelectorAll('[data-cek]').forEach(function(b){b.onclick=function(){var c=S.pompa[S.i].panel.cek,k=b.dataset.cek;if(c[k]===b.dataset.nilai)delete c[k];else c[k]=b.dataset.nilai;simpan();tampilVSD()}});
+// Hz di layar VSD sama dengan frekuensi di kalkulator
+$('vF').addEventListener('input',function(){S.pompa[S.i].f=$('f').value=this.value;nyata('f');ubah()});
+$('vKosong').onclick=function(){var i=S.i,lama=S.pompa[i].panel;S.pompa[i].panel={cek:{},cat:{}};simpan();muatVSD();$('vInfo').innerHTML='Cek panel Pompa '+(i+1)+' dikosongkan. <button type="button" id="vBatal">Batalkan</button>';$('vBatal').onclick=function(){S.pompa[i].panel=lama;simpan();muatVSD();$('vInfo').textContent=''}};
+$('vKirim').onclick=function(){
+  var q=S.pompa[S.i].panel,r=nilaiVSD(),x=['Hasil cek panel dan VSD, Pompa '+(S.i+1),new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}),'',r.j+'. '+r.k,'','Pembacaan saat pompa jalan'];
+  r.L.forEach(function(l){x.push('- '+l[0]+': '+CIP[l[2]]+'. Syarat: '+l[1]+'. '+l[3])});
+  if(S.pompa[S.i].contoh.indexOf('f')>=0)x.push('Frekuensi masih angka contoh.');
+  [['Pelat nama dan dokumen VSD',VSD],['Pintu dan isi panel',PANEL]].forEach(function(g){x.push('',g[0]);g[1].forEach(function(l){var c=q.cek[l[0]],t=(q.cat[l[0]]||'').trim();x.push('- '+l[1]+': '+(c?CIP[c]:'Belum dicek')+'. Syarat: '+l[2]+'.'+(t?' Terbaca: '+t:''))})});
+  bagikan(x.join('\n'),'vInfo');
 };
 muat();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
