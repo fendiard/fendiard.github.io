@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asal Rumus Head Pompa</title>
+<meta name="description" content="Penjelasan bertahap dari p = ρ × g × h sampai head pompa.">
+<meta name="theme-color" content="#0a4a66">
+<link rel="icon" href="../ikon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../simbol.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Overpass;src:url(../overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Simbol;src:url(../simbol.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+:root{color-scheme:light;--tinta:#12202a;--malam:#0a4a66;--pita:#ffc72c;--P:#b3261e;--r:#0e6e97;--g:#1b7f4b;--h:#8f4b00;--z:#6b35a6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
+body{margin:0;color:var(--tinta);background:#fff;font:500 clamp(19px,2.1vw,30px)/1.4 Overpass,"Highway Gothic",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,dl,dd,ol{margin:0;padding:0}
+h1,h2{font-weight:800;line-height:1.15;text-wrap:balance;font-size:clamp(28px,4vw,58px)}
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;padding:clamp(28px,5vh,64px) clamp(20px,6vw,110px) 88px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.6vh,40px)}
+.rumus{font-weight:800;line-height:1.15;white-space:nowrap}
+.raksasa{font-size:clamp(46px,11.2vw,176px)}
+.besar{font-size:clamp(40px,7vw,108px)}
+.sedang{font-size:clamp(27px,4.3vw,64px)}
+.kecil{font-size:clamp(23px,3vw,44px)}
+.rumus small{font-size:.5em;font-weight:700}
+.rumus sub{font-size:.42em;vertical-align:-.25em}
+.rumus sup{font-size:.55em;vertical-align:.6em;line-height:0}
+.v{font-family:Simbol,"Cambria Math","Times New Roman",serif;font-style:italic;font-weight:600;font-size:1.12em;line-height:.8}
+.v.p,.v.P{color:var(--P)}.v.r,span.r{color:var(--r)}.v.g,span.g{color:var(--g)}.v.h,span.h{color:var(--h)}.v.z{color:var(--z)}
+.o{font-weight:500;margin:0 .22em;font-size:.82em}
+.kr{font-weight:500}
+.baca{max-width:34em}
+.pudar{opacity:.55}
+.turun{width:0;height:0;border:18px solid transparent;border-top:24px solid var(--pita);border-bottom:0}
+.gelap{background:var(--malam);color:#fff}
+.gelap .v.p,.gelap .v.P{color:#ffb4ab}.gelap .v.r{color:#a5dcf5}.gelap .v.g{color:#a3e6bf}.gelap .v.h{color:#ffd872}.gelap .v.z{color:#dcc2ff}
+.kuning{background:var(--pita)}
+.kuning .v{color:var(--tinta)}
+.kuninglembut{background:#fff6dc}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px}
+dl div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:start}
+dt{font-size:2em;line-height:1}
+dd{line-height:1.25}
+dd small{font-size:1em;font-weight:800}
+.dua{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:32px clamp(24px,5vw,90px)}
+.dua>div{display:grid;gap:clamp(16px,3.4vh,36px)}
+.dua svg{width:100%;max-height:68vh}
+.vs{font-family:Simbol,serif;font-style:italic;font-weight:600}
+.pecahan{display:flex;align-items:center;font-size:clamp(25px,5vw,76px)}
+.frac{display:inline-grid;text-align:center;font-size:.86em}
+.frac>span:first-child{border-bottom:.07em solid;padding:0 .2em .08em}
+.frac>span:last-child{padding:.14em .2em 0}
+.cap{font-size:.78em;max-width:44em}
+.ringkas{list-style:none;display:grid;gap:clamp(10px,2vh,20px)}
+.ringkas li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px;border-top:2px solid #5c8ba0;padding-top:clamp(10px,2vh,20px);font-size:clamp(25px,4.2vw,62px)}
+.ringkas b{font-weight:800;white-space:nowrap}
+.putus{font-weight:800;font-size:clamp(21px,2.7vw,40px);line-height:1.2}
+.tombol{display:inline-flex;align-items:center;min-height:56px;padding:12px 28px 9px;border-radius:10px;background:var(--pita);color:var(--tinta);font-weight:800;text-decoration:none}
+.sumber{font-size:16px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--pita);outline-offset:3px}
+.kuning :focus-visible{outline-color:var(--tinta)}
+#navi{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinta);border-radius:12px;padding:6px;font-size:18px;font-weight:700;z-index:5;color:var(--tinta)}
+#navi button{width:48px;height:48px;border:0;border-radius:8px;background:var(--tinta);display:grid;place-items:center;cursor:pointer}
+#navi button:disabled{opacity:.3;cursor:default}
+#navi svg{width:22px}
+#navi span{min-width:52px;text-align:center;padding-top:3px}
+#balik{position:absolute;top:14px;left:clamp(20px,6vw,110px);color:#fff;font-size:17px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.awal .raksasa{font-size:min(16vw,34vh)}.kuning .raksasa{font-size:min(15vw,32vh)}
+.akhir{gap:clamp(12px,2.4vh,26px);padding-top:clamp(20px,3vh,48px)}
+.sumber{padding-right:200px}
+#navi{display:none}.js #navi{display:flex}
+@media(min-width:700px) and (min-height:560px) and (pointer:coarse){html{scroll-snap-type:y mandatory}}
+@media(max-width:799px),(orientation:portrait){.dua{display:flex;flex-direction:column;align-items:stretch;justify-content:center}.dua svg{max-height:34vh}dl{grid-template-columns:1fr 1fr}section:nth-of-type(3) .raksasa{font-size:clamp(44px,13vw,150px)}.dua .sedang{font-size:clamp(25px,6.2vw,64px)}}
+@media(max-width:599px){.besar{font-size:11vw}.sumber{padding-right:0}.baca{padding-right:0}.panjang{white-space:normal}section:nth-of-type(3) .raksasa{font-size:12vw}}
+@media(max-height:620px) and (min-width:700px){section{padding-top:20px;padding-bottom:76px;gap:14px}.dua>div{gap:14px}.raksasa{font-size:min(11vw,30vh)}.besar{font-size:min(7vw,19vh)}.sedang{font-size:min(4.3vw,12vh)}h1,h2{font-size:min(4vw,9.5vh)}.pecahan{font-size:min(5vw,12vh)}.ringkas li{font-size:min(4.2vw,10vh)}body{font-size:min(2.1vw,5vh)}}
+@media(max-height:620px) and (min-width:700px){.akhir{gap:9px;padding-top:14px;padding-bottom:18px}.ringkas{gap:7px}.ringkas li{padding-top:7px}.tombol{min-height:48px;padding:9px 24px 6px}}
+@media(max-width:379px){.sedang,.dua .sedang{font-size:6.2vw}.pecahan{font-size:5.8vw}.besar{font-size:10vw}.kecil{font-size:6vw}}
+@media(orientation:portrait) and (min-width:600px){body{font-size:clamp(20px,3.1vw,32px)}h1,h2{font-size:clamp(34px,5.2vw,58px)}.sedang,.dua .sedang{font-size:clamp(34px,6.2vw,64px)}.pecahan{font-size:clamp(34px,6.2vw,76px)}.besar{font-size:clamp(44px,8.6vw,108px)}}
+@media(prefers-reduced-motion:no-preference){.js section>*,.js .dua>div>*{opacity:0;transform:translateY(26px)}.js .lihat>*,.js .lihat.dua>div>*{opacity:1;transform:none;transition:opacity .55s,transform .55s}.js .lihat>.pudar{opacity:.6}
+.js .lihat>:nth-child(2),.js .dua.lihat>div>:nth-child(2){transition-delay:.18s}.js .lihat>:nth-child(3),.js .dua.lihat>div>:nth-child(3){transition-delay:.36s}.js .lihat>:nth-child(n+4),.js .dua.lihat>div>:nth-child(n+4){transition-delay:.54s}}
+@media print{#navi,#balik{display:none}section{break-after:page}}
+</style>
+</head>
+<body>
+<main>
+<section class="gelap awal" aria-label="Rumus dasar">
+<a id="balik" href="../">Kembali ke kalkulator</a>
+<h1>Dari tekanan ke head pompa</h1><p class="rumus raksasa"><i class="v p">p</i><span class="o">=</span><i class="v r">ρ</i><span class="o">×</span><i class="v g">g</i><span class="o">×</span><i class="v h">h</i></p>
+<dl><div><dt><i class="v p">p</i></dt><dd>tekanan air<br><small>Pa</small></dd></div><div><dt><i class="v r">ρ</i></dt><dd>massa jenis air, dibaca ro<br><small>1.000 kg/m³</small></dd></div><div><dt><i class="v g">g</i></dt><dd>gravitasi<br><small>9,80665 m/s²</small></dd></div><div><dt><i class="v h">h</i></dt><dd>tinggi air<br><small>meter</small></dd></div></dl>
+</section>
+<section class="dua" aria-label="Air setinggi 1 meter">
+<div><h2>Air setinggi 1 meter menekan 9.806,65 Pa</h2><p class="rumus sedang"><i class="v p">p</i><span class="o">=</span><span class="r">1.000</span><span class="o">×</span><span class="g">9,80665</span><span class="o">×</span><span class="h">1</span></p><p class="rumus besar"><i class="v p">p</i><span class="o">=</span>9.806,65 <small>Pa</small></p><p class="baca">Air 1 m³ massanya 1.000 kg. Beratnya menekan alas seluas 1&nbsp;m².</p></div><svg viewBox="0 0 420 400" aria-hidden="true"><path d="M70 130 210 70 350 130 210 190Z" fill="#b9dcea"/><path d="M70 130V290L210 350V190Z" fill="#5fa9c9"/><path d="M350 130V290L210 350V190Z" fill="#3c8db1"/><path d="M70 130 210 70 350 130 210 190ZM70 130V290L210 350 350 290V130M210 190V350" fill="none" stroke="#0a4a66" stroke-width="4" stroke-linejoin="round"/><g font-size="26" font-weight="800" fill="#12202a" text-anchor="middle"><text x="38" y="220">1 m</text><text x="118" y="352">1 m</text><text x="306" y="352">1 m</text></g><text x="211" y="138" text-anchor="middle" font-size="27" font-weight="800" fill="#0a4a66">1.000 kg</text></svg>
+</section>
+<section class="" aria-label="Mencari tinggi air">
+<h2>Kita mencari <i class="v h">h</i>, jadi rumusnya dibalik</h2><p class="rumus sedang pudar"><i class="v p">p</i><span class="o">=</span><i class="v r">ρ</i><span class="o">×</span><i class="v g">g</i><span class="o">×</span><i class="v h">h</i></p><p class="turun" aria-hidden="true"></p><p class="rumus raksasa"><i class="v h">h</i><span class="o">=</span><i class="v p">p</i><span class="o">÷</span><span class="kr">(</span><i class="v r">ρ</i><span class="o">×</span><i class="v g">g</i><span class="kr">)</span></p><p class="baca">Tinggi air sama dengan tekanan dibagi massa jenis kali gravitasi.</p>
+</section>
+<section class="dua kuninglembut" aria-label="Satuan manometer">
+<div><h2>Manometer kita membaca kg/cm²</h2><p class="rumus sedang">1 <small>kg/cm²</small><span class="o">=</span>98.066,5 <small>Pa</small></p><p class="baca">1 kg beratnya 9,80665 newton. Beban itu menekan alas 1 cm², yaitu 0,0001&nbsp;m².</p><p class="rumus kecil">9,80665<span class="o">÷</span>0,0001<span class="o">=</span>98.066,5</p></div><svg viewBox="0 0 420 400" aria-hidden="true"><path d="M90 280 210 230 330 280 210 330Z" fill="#fff3cf" stroke="#0a4a66" stroke-width="4" stroke-linejoin="round"/><path d="M160 130H260L280 262H140Z" fill="#33424d"/><path d="M186 130a24 24 0 0 1 48 0" fill="none" stroke="#33424d" stroke-width="12"/><text x="210" y="216" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">1 kg</text><g font-size="26" font-weight="800" fill="#12202a" text-anchor="middle"><text x="122" y="338">1 cm</text><text x="300" y="338">1 cm</text></g></svg>
+</section>
+<section class="" aria-label="Memasukkan angka">
+<h2>Masukkan angkanya</h2><div class="pecahan rumus"><span><i class="v h">h</i><span class="o">=</span><i class="v P">P</i><span class="o">×</span></span><span class="frac"><span>98.066,5</span><span><span class="r">1.000</span><span class="o">×</span><span class="g">9,80665</span></span></span></div><div class="pecahan rumus"><span><i class="v h">h</i><span class="o">=</span><i class="v P">P</i><span class="o">×</span></span><span class="frac"><span>98.066,5</span><span>9.806,65</span></span><span><span class="o">=</span><i class="v P">P</i><span class="o">×</span>10</span></div><p class="baca">98.066,5 dibagi 9.806,65 hasilnya tepat 10.</p>
+</section>
+<section class="kuning" aria-label="Rumus singkat">
+<p class="rumus raksasa"><i class="v h">h</i><span class="o">=</span><i class="v P">P</i><span class="o">×</span>10</p><p class="baca">Untuk manometer kg/cm² dan air bersih.</p><p class="rumus sedang contoh"><span data-n="P">16,5</span><span class="o">×</span>10<span class="o">=</span><b data-n="h">165</b> <small>m</small></p><p class="cap" data-n="ket">Angka contoh, bukan hasil ukur.</p>
+</section>
+<section class="" aria-label="Manometer bar">
+<h2>Kalau manometernya bar, dikali 10,2</h2><p class="rumus sedang">1 <small>bar</small><span class="o">=</span>100.000 <small>Pa</small></p><p class="rumus sedang">100.000<span class="o">÷</span>9.806,65<span class="o">=</span>10,197</p><p class="rumus besar"><i class="v h">h</i><span class="o">=</span><i class="v P">P</i><span class="o">×</span>10,2</p><p class="baca">1 bar sedikit lebih besar daripada 1 kg/cm², jadi angkanya juga lebih besar.</p>
+</section>
+<section class="dua" aria-label="Head terukur">
+<div><h2>Tambahkan tinggi manometer</h2><p class="rumus besar"><i class="v H">H</i><span class="o">=</span><i class="v h">h</i><span class="o">+</span><i class="v z">z</i></p><p class="rumus sedang contoh"><span data-n="h">165</span><span class="o">+</span><span data-n="z">3</span><span class="o">=</span><b data-n="H">168</b> <small>m</small></p><p class="baca"><i class="v z">z</i> diukur dari muka air di reservoir sampai tengah manometer.</p></div><svg viewBox="0 0 520 440" aria-hidden="true"><path d="M40 250H330V400H40Z" fill="#a9d3e6"/><path d="M30 200V410H340V200" fill="none" stroke="#5b6b76" stroke-width="12"/><path d="M200 365H270V110H480" fill="none" stroke="#0a4a66" stroke-width="20" stroke-linejoin="round"/><path d="M476 88 510 110 476 132Z" fill="#0a4a66"/><rect x="80" y="344" width="130" height="42" rx="12" fill="#ffc72c"/><text x="145" y="373" text-anchor="middle" font-size="23" font-weight="800" fill="#12202a">Pompa</text><path d="M385 102V78" stroke="#12202a" stroke-width="8"/><circle cx="385" cy="48" r="36" fill="#fff" stroke="#b3261e" stroke-width="8"/><path d="M385 48 406 26" stroke="#12202a" stroke-width="6" stroke-linecap="round"/><path d="M345 250H470M425 48H470" stroke="#6b35a6" stroke-width="3" stroke-dasharray="9 7"/><path d="M452 62V236" stroke="#6b35a6" stroke-width="7"/><path d="M452 50 442 72H462ZM452 248 442 226H462Z" fill="#6b35a6"/><text x="482" y="180" font-size="54" class="vs" fill="#6b35a6">z</text><text x="352" y="280" font-size="23" font-weight="800" fill="#0e6e97">Muka air</text></svg>
+</section>
+<section class="" aria-label="Setara 50 Hz">
+<h2>Samakan ke 50 Hz</h2><p class="rumus besar"><i class="v H">H</i><sub>50</sub><span class="o">=</span><i class="v H">H</i><span class="o">×</span><span class="kr">(</span>50<span class="o">÷</span><i class="v f">f</i><span class="kr">)</span><sup>2</sup></p><p class="rumus sedang contoh"><span data-n="H">168</span><span class="o">×</span><span class="kr">(</span>50<span class="o">÷</span><span data-n="f">47,9</span><span class="kr">)</span><sup>2</sup><span class="o">=</span><b data-n="H50">183</b> <small>m</small></p><p class="baca">Syarat pompa berlaku di 50 Hz, sedangkan VSD bisa berjalan lebih rendah. <i class="v f">f</i> adalah frekuensi di layar VSD.</p>
+</section>
+<section class="gelap akhir" aria-label="Ringkasan">
+<h2>Ringkasannya</h2><ol class="ringkas"><li><span class="rumus"><i class="v h">h</i><span class="o">=</span><i class="v P">P</i><span class="o">×</span>10</span><b><span data-n="h">165</span> m</b></li><li><span class="rumus"><i class="v H">H</i><span class="o">=</span><i class="v h">h</i><span class="o">+</span><i class="v z">z</i></span><b><span data-n="H">168</span> m</b></li><li><span class="rumus"><i class="v H">H</i><sub>50</sub><span class="o">=</span><i class="v H">H</i><span class="o">×</span>(50<span class="o">÷</span><i class="v f">f</i>)<sup>2</sup></span><b><span data-n="H50">183</span> m</b></li></ol><p class="putus" data-n="putus">183 m sudah mencapai syarat 174&nbsp;m. Debit juga harus memenuhi syarat.</p><p class="cap" data-n="ket">Angka contoh, bukan hasil ukur.</p><p class="aksi"><a class="tombol" href="../">Buka kalkulator 3D</a></p>
+<p class="sumber">Sumber: <a href="https://www.pumps.org/wp-content/uploads/2025/02/PSC-Exam-Formula-Reference-Sheet.pdf" target="_blank" rel="noopener">Hydraulic Institute, lembar rumus hal. 1, 2, dan 4</a>; <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" target="_blank" rel="noopener">NIST SP&nbsp;811, tabel tekanan</a></p>
+</section>
+</main>
+<nav id="navi" aria-label="Pindah langkah"><button type="button" id="naik" aria-label="Langkah sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 12 8 20 16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="no" aria-live="polite"></span><button type="button" id="turun" aria-label="Langkah berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 12 16 20 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
+<script>
+(function(){
+var d=document,K=[].slice.call(d.querySelectorAll('section')),no=d.getElementById('no'),A=d.getElementById('naik'),B=d.getElementById('turun'),i=0;
+// Pakai hasil ukur dari kalkulator bila lengkap dan manometernya kg/cm2. Bila tidak, pakai angka contoh.
+var n=function(s){s=String(s||'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?parseFloat(s):null},f=function(v){return String(+v.toFixed(2)).replace('.',',')},t=function(v){return f(Math.floor(v*10+1e-6)/10)};
+var P=16.5,z=3,q=47.9,Hs=174,ukur='';
+try{var S=JSON.parse(localStorage.getItem('kalkulator-head-pompa')),p=S.pompa[S.i],a=n(p.P),b=n(p.z),c=n(p.f);if(n(S.set.Hs))Hs=n(S.set.Hs);
+if(p.satP==='kg'&&a&&b!==null&&c>=20&&c<=70&&!(p.contoh&&p.contoh.length)){P=a;z=b;q=c;ukur='Angka dari kalkulator, Pompa '+(S.i+1)+'.'}}catch(e){}
+var h=P*10,H=h+z,H5=H*2500/(q*q),v={P:f(P),z:f(z),f:f(q),h:t(h),H:t(H),H50:t(H5),ket:ukur||'Angka contoh, bukan hasil ukur.',
+putus:t(H5)+' m '+(Math.floor(H5*10+1e-6)/10>=Hs?'sudah mencapai':'belum mencapai')+' syarat '+f(Hs)+' m. Debit juga harus memenuhi syarat.'};
+d.querySelectorAll('[data-n]').forEach(function(e){e.textContent=v[e.dataset.n]});
+d.documentElement.classList.add('js');
+function ke(x){x=Math.max(0,Math.min(K.length-1,x));K[x].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function tanda(x){i=x;no.textContent=(x+1)+' / '+K.length;A.disabled=!x;B.disabled=x===K.length-1}
+A.onclick=function(){ke(i-1)};B.onclick=function(){ke(i+1)};
+d.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('a,button')&&(e.key===' '||e.key==='Enter'))return;var g={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(g){e.preventDefault();ke(i+g)}});
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(x){x.forEach(function(y){if(y.isIntersecting)y.target.classList.add('lihat')})},{threshold:.2});K.forEach(function(k){o.observe(k)})}else K.forEach(function(k){k.classList.add('lihat')});
+var m=false;addEventListener('scroll',function(){if(m)return;m=true;requestAnimationFrame(function(){m=false;var y=innerHeight*.5,x=0;K.forEach(function(k,j){if(k.getBoundingClientRect().top<=y)x=j});if(x!==i)tanda(x)})},{passive:true});
+tanda(0);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
