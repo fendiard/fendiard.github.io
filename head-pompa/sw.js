@@ -1,6 +1,6 @@
 // Menyimpan kalkulator di perangkat supaya bisa dibuka tanpa sinyal.
 // Naikkan angka versi setiap kali isi file berubah.
-const V='head-pompa-v4';
+const V='head-pompa-v5';
 const FILES=['./','rumus/','tiga-d.js','overpass.woff2','simbol.woff2','ikon.svg','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('head-pompa-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
